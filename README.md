@@ -5,8 +5,10 @@ region on a map, colored by the carbon intensity of its local electricity
 grid, with a ranked list of the cleanest regions.
 
 **Status:** the page itself (`site/`) is built and tested against **synthetic
-sample data**. The region dataset, data providers, scheduled refresh and
-deployment are still to do, so there is no live URL yet.
+sample data**. The region → grid-zone dataset (`data/regions.yaml`, 134
+regions) is done. The data providers (starting with annual averages),
+scheduled refresh and deployment are still to do, so there is no live URL
+yet.
 
 ## What the page does
 
@@ -42,6 +44,18 @@ If `data/latest.json` doesn't exist, the server uses the committed sample
 (`data/sample/latest.json`) with its timestamps moved to the current hour.
 The page still labels it "Sample data".
 
+## Region dataset
+
+`data/regions.yaml` maps every public AWS, Google Cloud and Azure region to
+its location and grid zones. To check it:
+
+```sh
+pip install -e ".[dev]"
+python scripts/validate_regions.py
+# also check zone codes and coordinates against Electricity Maps' zones:
+python scripts/validate_regions.py --electricitymaps-config path/to/electricitymaps-contrib/config/zones
+```
+
 ## Tests
 
 ```sh
@@ -50,16 +64,19 @@ pip install pytest playwright && playwright install chromium
 npm run test:browser                                 # browser, desktop and 380px
 ```
 
-Both run in CI (`.github/workflows/site.yml`).
+Python checks: `ruff check . && pytest tests/test_regions.py`.
+
+All of these run in CI (`.github/workflows/`).
 
 ## Layout
 
 ```
 site/        static page: index.html, css/, js/ (ES modules, no build step), vendor/
-data/sample/ synthetic latest.json used by tests
-scripts/     serve_site.mjs (npm start), make_sample_latest.py (regenerates the sample)
+data/        regions.yaml (region → grid zones); sample/ synthetic latest.json used by tests
+rcci/        Python package: region dataset loading and validation (providers to come)
+scripts/     serve_site.mjs (npm start), validate_regions.py, make_sample_latest.py
 docs/        LATEST_JSON.md, METHODOLOGY.md, DATA_SOURCES.md
-tests/site/  unit and browser tests
+tests/       test_regions.py; site/ unit and browser tests
 ```
 
 ## Limitations
