@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regional Cloud Carbon Intensity</title>
+  <meta name="description" content="Carbon intensity of the electricity grid behind each public AWS, Google Cloud and Azure region, on a map and as a ranked list.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#ranking">Skip to the ranked list</a>
+
+  <header class="site-header">
+    <div class="title-block">
+      <h1>Regional Cloud Carbon Intensity</h1>
+      <p class="tagline" id="tagline">Carbon intensity of the electricity grid behind each public cloud region.</p>
+    </div>
+    <p class="updated" id="updated" aria-live="polite"><span class="updated-text">Loading data…</span></p>
+  </header>
+
+  <div class="notices" id="notices"></div>
+
+  <section class="filters" aria-label="Filters">
+    <fieldset class="filter-group">
+      <legend>Provider</legend>
+      <div class="chips" id="provider-options"></div>
+    </fieldset>
+    <label class="filter-group continent-filter">
+      <span class="filter-label">Continent</span>
+      <select id="continent"><option value="">All continents</option></select>
+    </label>
+    <p class="count" id="count" aria-live="polite"></p>
+    <button class="link-button" id="reset" type="button" hidden>Reset filters</button>
+  </section>
+
+  <main class="layout">
+    <section class="map-panel" id="map-panel" aria-label="Map">
+      <div class="map" id="map" role="region" aria-label="Map of cloud regions colored by grid carbon intensity. The ranked list has the same data as text."></div>
+      <div class="map-details" id="map-details" aria-live="polite" hidden></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="rank-panel" id="ranking" aria-labelledby="rank-title" tabindex="-1">
+      <div class="rank-head">
+        <h2 id="rank-title">Cleanest regions right now</h2>
+        <p class="rank-sub" id="rank-sub"></p>
+      </div>
+      <div class="rank-scroll">
+        <ol class="rank-list" id="rank-list"></ol>
+        <button class="show-all" id="show-all" type="button" hidden>Show all</button>
+        <div class="unranked" id="unranked" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <ul class="doc-links" id="doc-links"></ul>
+    <div class="credits-block">
+      <h2 class="credits-title">Data</h2>
+      <ul class="credits" id="credits"></ul>
+      <p>Basemap: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">© OpenMapTiles</a>, data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Offline outline from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Map rendering by <a href="https://maplibre.org/">MapLibre</a>.</p>
+    </div>
+    <p class="scope-note">This page shows the carbon intensity of the public electricity grid near each region. It does not reflect any cloud provider's own renewable energy purchases. Region locations are approximate, because providers don't publish exact data center sites.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript to load its data.</p></noscript>
+</body>
+</html>
