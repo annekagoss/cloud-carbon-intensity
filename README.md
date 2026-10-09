@@ -10,7 +10,7 @@ deployment are still to do, so there is no live URL yet.
 
 ## What the page does
 
-- One marker per cloud region, colored on a fixed green → brown scale
+- One marker per cloud region, colored on a fixed blue → red scale
   (gCO₂eq/kWh), with a legend. Co-located regions are pushed apart on screen
   with a line back to their true location, so none hide each other.
 - Filters by provider and continent. They apply to the map and the list,

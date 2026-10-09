@@ -1,13 +1,13 @@
 /* Regional Cloud Carbon Intensity
  *
- * Color tokens first. The intensity ramp (--bin-0 … --bin-6) runs green →
- * brown with lightness that only goes one way: light → dark in light mode,
- * and flipped (dark → light) in dark mode, so the dirtiest grids always
- * stand out most from the map. Checked with the data-viz palette validator's
- * ordinal checks: lightness is monotone, adjacent steps differ by ≥ 0.06
- * OKLCH L, and the faintest step clears 2:1 against the surface. The hue
- * change is deliberate (green → brown was requested) and fails the
- * validator's single-hue check by design.
+ * Color tokens first. The intensity ramp (--bin-0 … --bin-6) runs blue →
+ * purple → red with lightness that only goes one way: light → dark in light
+ * mode, and flipped (dark → light) in dark mode, so the most carbon-intensive
+ * grids always stand out most from the map. Checked with the data-viz palette
+ * validator's ordinal checks: lightness is monotone, adjacent steps differ by
+ * ≥ 0.06 OKLCH L, and the faintest step clears 2:1 against the surface. It is
+ * a sequential ramp, not a diverging one: there is no meaningful midpoint, and
+ * a gray middle would be confused with the gray "no data" marker.
  */
 
 :root {
@@ -30,13 +30,13 @@
   --critical: #d03b3b;
   --info: #2a78d6;
 
-  --bin-0: #63c669;
-  --bin-1: #70a93f;
-  --bin-2: #81870d;
-  --bin-3: #846601;
-  --bin-4: #7a4801;
-  --bin-5: #64330d;
-  --bin-6: #49230f;
+  --bin-0: #70baf7;
+  --bin-1: #6f9df2;
+  --bin-2: #8879e3;
+  --bin-3: #a151b8;
+  --bin-4: #ab2975;
+  --bin-5: #9d1033;
+  --bin-6: #800e19;
   --nodata: #a3a19a;
 
   --map-water: #dfe6ea;
@@ -68,13 +68,13 @@
     --focus: #5598e7;
     --info: #5598e7;
 
-    --bin-0: #226832;
-    --bin-1: #437b2e;
-    --bin-2: #75891c;
-    --bin-3: #a89223;
-    --bin-4: #cd9e51;
-    --bin-5: #e7af74;
-    --bin-6: #fac597;
+    --bin-0: #0b4c92;
+    --bin-1: #3f55b2;
+    --bin-2: #7b55c6;
+    --bin-3: #b953bd;
+    --bin-4: #eb599a;
+    --bin-5: #ff7b7f;
+    --bin-6: #ffa196;
     --nodata: #6b6a64;
 
     --map-water: #121416;
@@ -102,13 +102,13 @@
   --focus: #5598e7;
   --info: #5598e7;
 
-  --bin-0: #226832;
-  --bin-1: #437b2e;
-  --bin-2: #75891c;
-  --bin-3: #a89223;
-  --bin-4: #cd9e51;
-  --bin-5: #e7af74;
-  --bin-6: #fac597;
+  --bin-0: #0b4c92;
+  --bin-1: #3f55b2;
+  --bin-2: #7b55c6;
+  --bin-3: #b953bd;
+  --bin-4: #eb599a;
+  --bin-5: #ff7b7f;
+  --bin-6: #ffa196;
   --nodata: #6b6a64;
 
   --map-water: #121416;

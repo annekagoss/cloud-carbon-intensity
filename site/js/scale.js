@@ -2,9 +2,9 @@
 //
 // Fixed, absolute bins so a color means the same thing on every refresh.
 // The colors themselves live in css/style.css as --bin-0 … --bin-6: a
-// green → brown ramp with lightness that changes in one direction (light →
-// dark in light mode, flipped in dark mode), so the order still reads for
-// color-blind viewers and in grayscale.
+// blue → red ramp (through purple) with lightness that changes in one
+// direction (light → dark in light mode, flipped in dark mode), so the order
+// still reads for color-blind viewers and in grayscale.
 
 export const BINS = [
   { min: 0, max: 50 },

@@ -76,9 +76,11 @@ same range:
 | 6 | 400–550 |
 | 7 | 550 and above |
 
-The colors run from green to brown. Lightness changes steadily from one end
-to the other, so the order still reads for color-blind viewers and in
-grayscale. In dark mode the lightness is flipped, so the most carbon-intensive
+The colors run from blue (cleanest) through purple to red (most carbon
+intensive). It's one continuous scale, not a "good vs. bad" split around a
+midpoint, because no particular value is a meaningful dividing line.
+Lightness changes steadily from one end to the other, so the order still
+reads for color-blind viewers and in grayscale. In dark mode the lightness is flipped, so the most carbon-intensive
 grids always stand out most from the map. Exact values are always available
 as text in the ranked list and the region details.
 
