@@ -30,21 +30,24 @@ so no API key reaches the browser. The format is in
 
 ## Run it locally
 
-Needs Python 3.11+ (standard library only).
+Needs Node 22+. There are no dependencies to install.
 
 ```sh
-python scripts/serve_site.py          # http://127.0.0.1:8000/
+npm start                                     # http://127.0.0.1:8000/
+npm start -- --port 3000                      # another port
+npm start -- --data path/to/latest.json       # serve a specific data file
 ```
 
-If `data/latest.json` doesn't exist, the server generates fresh sample data
-on each request. Use `--data path/to/latest.json` to serve a specific file.
+If `data/latest.json` doesn't exist, the server uses the committed sample
+(`data/sample/latest.json`) with its timestamps moved to the current hour.
+The page still labels it "Sample data".
 
 ## Tests
 
 ```sh
-node --test "tests/site/*.test.mjs"                  # logic (Node 22+)
+npm test                                             # logic
 pip install pytest playwright && playwright install chromium
-pytest tests/site                                    # browser, desktop and 380px
+npm run test:browser                                 # browser, desktop and 380px
 ```
 
 Both run in CI (`.github/workflows/site.yml`).
@@ -54,7 +57,7 @@ Both run in CI (`.github/workflows/site.yml`).
 ```
 site/        static page: index.html, css/, js/ (ES modules, no build step), vendor/
 data/sample/ synthetic latest.json used by tests
-scripts/     make_sample_latest.py, serve_site.py
+scripts/     serve_site.mjs (npm start), make_sample_latest.py (regenerates the sample)
 docs/        LATEST_JSON.md, METHODOLOGY.md, DATA_SOURCES.md
 tests/site/  unit and browser tests
 ```

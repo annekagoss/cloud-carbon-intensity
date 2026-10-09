@@ -1,0 +1,15 @@
+{
+  "name": "cloud-carbon-intensity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Map and ranked list of public cloud regions by grid carbon intensity.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve_site.mjs",
+    "test": "node --test \"tests/site/*.test.mjs\"",
+    "test:browser": "python3 -m pytest tests/site -q"
+  }
+}

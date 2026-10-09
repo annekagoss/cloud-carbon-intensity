@@ -20,7 +20,7 @@ jobs:
           node-version: 22
 
       - name: Unit tests (site logic)
-        run: node --test "tests/site/*.test.mjs"
+        run: npm test
 
       - uses: actions/setup-python@v5
         with:
