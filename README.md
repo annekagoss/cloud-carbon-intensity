@@ -1,6 +1,6 @@
 # Regional Cloud Carbon Intensity
 
-A free public web page that shows every public AWS, Google Cloud and Azure
+A WIP web page that shows every public AWS, Google Cloud and Azure
 region on a map, colored by the carbon intensity of its local electricity
 grid, with a ranked list of the cleanest regions.
 
