@@ -68,6 +68,7 @@ export function normalizeSnapshot(raw) {
     unit: nonEmptyString(raw.unit) ?? DEFAULT_UNIT,
     staleAfterMs: staleMinutes * 60_000,
     isSample: raw.is_sample === true,
+    notice: nonEmptyString(raw.notice),
     sources: normalizeSources(raw.sources),
     regions: [],
     warnings: [],

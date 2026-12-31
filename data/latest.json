@@ -1,0 +1,3923 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T11:21:37Z",
+  "is_sample": false,
+  "signal_type": "static_annual",
+  "unit": "gCO2eq/kWh",
+  "stale_after_minutes": 576000,
+  "notice": "US values count emissions at power plants only. Values elsewhere also include fuel supply and equipment manufacturing, so US regions look somewhat cleaner by comparison.",
+  "sources": {
+    "egrid": {
+      "name": "EPA eGRID",
+      "url": "https://www.epa.gov/egrid",
+      "attribution": "United States Environmental Protection Agency (EPA), Emissions & Generation Resource Integrated Database (eGRID), 2023. Converted from lb/MWh.",
+      "license": "Public domain",
+      "license_url": "https://www.epa.gov/egrid/frequent-questions-about-egrid"
+    },
+    "ember": {
+      "name": "Ember",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "attribution": "Yearly electricity data by Ember. Rounded for display.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "regions": [
+    {
+      "id": "aws:af-south-1",
+      "provider": "aws",
+      "region": "af-south-1",
+      "display_name": "Africa (Cape Town)",
+      "city": "Cape Town",
+      "country": "South Africa",
+      "continent": "Africa",
+      "lat": -33.92,
+      "lon": 18.42,
+      "zones": {
+        "electricitymaps": "ZA",
+        "ember": "ZAF"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 698.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ZAF",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-east-1",
+      "provider": "aws",
+      "region": "ap-east-1",
+      "display_name": "Asia Pacific (Hong Kong)",
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "continent": "Asia",
+      "lat": 22.32,
+      "lon": 114.17,
+      "zones": {
+        "electricitymaps": "HK",
+        "ember": "HKG"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 672.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "HKG",
+        "datetime": "2024-01-01T00:00:00Z",
+        "period": "2024",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-east-2",
+      "provider": "aws",
+      "region": "ap-east-2",
+      "display_name": "Asia Pacific (Taipei)",
+      "city": "Taipei",
+      "country": "Taiwan",
+      "continent": "Asia",
+      "lat": 25.03,
+      "lon": 121.57,
+      "zones": {
+        "electricitymaps": "TW",
+        "ember": "TWN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 633.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "TWN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-northeast-1",
+      "provider": "aws",
+      "region": "ap-northeast-1",
+      "display_name": "Asia Pacific (Tokyo)",
+      "city": "Tokyo",
+      "country": "Japan",
+      "continent": "Asia",
+      "lat": 35.68,
+      "lon": 139.69,
+      "zones": {
+        "electricitymaps": "JP-TK",
+        "ember": "JPN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 473.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "JPN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-northeast-2",
+      "provider": "aws",
+      "region": "ap-northeast-2",
+      "display_name": "Asia Pacific (Seoul)",
+      "city": "Seoul",
+      "country": "South Korea",
+      "continent": "Asia",
+      "lat": 37.57,
+      "lon": 126.98,
+      "zones": {
+        "electricitymaps": "KR",
+        "ember": "KOR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 417.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "KOR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-northeast-3",
+      "provider": "aws",
+      "region": "ap-northeast-3",
+      "display_name": "Asia Pacific (Osaka)",
+      "city": "Osaka",
+      "country": "Japan",
+      "continent": "Asia",
+      "lat": 34.69,
+      "lon": 135.5,
+      "zones": {
+        "electricitymaps": "JP-KN",
+        "ember": "JPN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 473.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "JPN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-south-1",
+      "provider": "aws",
+      "region": "ap-south-1",
+      "display_name": "Asia Pacific (Mumbai)",
+      "city": "Mumbai",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 19.08,
+      "lon": 72.88,
+      "zones": {
+        "electricitymaps": "IN-WE",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-south-2",
+      "provider": "aws",
+      "region": "ap-south-2",
+      "display_name": "Asia Pacific (Hyderabad)",
+      "city": "Hyderabad",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 17.39,
+      "lon": 78.49,
+      "zones": {
+        "electricitymaps": "IN-SO",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-1",
+      "provider": "aws",
+      "region": "ap-southeast-1",
+      "display_name": "Asia Pacific (Singapore)",
+      "city": "Singapore",
+      "country": "Singapore",
+      "continent": "Asia",
+      "lat": 1.35,
+      "lon": 103.82,
+      "zones": {
+        "electricitymaps": "SG",
+        "ember": "SGP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 497.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SGP",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-2",
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "display_name": "Asia Pacific (Sydney)",
+      "city": "Sydney",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -33.87,
+      "lon": 151.21,
+      "zones": {
+        "electricitymaps": "AU-NSW",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-3",
+      "provider": "aws",
+      "region": "ap-southeast-3",
+      "display_name": "Asia Pacific (Jakarta)",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "lat": -6.21,
+      "lon": 106.85,
+      "zones": {
+        "electricitymaps": "ID",
+        "ember": "IDN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 705.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IDN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-4",
+      "provider": "aws",
+      "region": "ap-southeast-4",
+      "display_name": "Asia Pacific (Melbourne)",
+      "city": "Melbourne",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -37.81,
+      "lon": 144.96,
+      "zones": {
+        "electricitymaps": "AU-VIC",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-5",
+      "provider": "aws",
+      "region": "ap-southeast-5",
+      "display_name": "Asia Pacific (Malaysia)",
+      "city": "Peninsular Malaysia",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "lat": 3.14,
+      "lon": 101.69,
+      "zones": {
+        "electricitymaps": "MY-WM",
+        "ember": "MYS"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Malaysia); the marker is placed at Kuala Lumpur, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 601.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "MYS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-6",
+      "provider": "aws",
+      "region": "ap-southeast-6",
+      "display_name": "Asia Pacific (New Zealand)",
+      "city": "Auckland",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "lat": -36.85,
+      "lon": 174.76,
+      "zones": {
+        "electricitymaps": "NZ",
+        "ember": "NZL"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (New Zealand); the marker is placed at Auckland, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 96.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "NZL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ap-southeast-7",
+      "provider": "aws",
+      "region": "ap-southeast-7",
+      "display_name": "Asia Pacific (Thailand)",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "continent": "Asia",
+      "lat": 13.76,
+      "lon": 100.5,
+      "zones": {
+        "electricitymaps": "TH",
+        "ember": "THA"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Thailand); the marker is placed at Bangkok, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 525.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "THA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ca-central-1",
+      "provider": "aws",
+      "region": "ca-central-1",
+      "display_name": "Canada (Central)",
+      "city": "Montréal, QC",
+      "country": "Canada",
+      "continent": "North America",
+      "lat": 45.5,
+      "lon": -73.57,
+      "zones": {
+        "electricitymaps": "CA-QC",
+        "ember": "CAN"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Canada (Central)); the marker is placed at Montréal, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 191.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CAN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:ca-west-1",
+      "provider": "aws",
+      "region": "ca-west-1",
+      "display_name": "Canada West (Calgary)",
+      "city": "Calgary, AB",
+      "country": "Canada",
+      "continent": "North America",
+      "lat": 51.05,
+      "lon": -114.07,
+      "zones": {
+        "electricitymaps": "CA-AB",
+        "ember": "CAN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 191.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CAN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-central-1",
+      "provider": "aws",
+      "region": "eu-central-1",
+      "display_name": "Europe (Frankfurt)",
+      "city": "Frankfurt",
+      "country": "Germany",
+      "continent": "Europe",
+      "lat": 50.11,
+      "lon": 8.68,
+      "zones": {
+        "electricitymaps": "DE",
+        "ember": "DEU"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "DEU",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-central-2",
+      "provider": "aws",
+      "region": "eu-central-2",
+      "display_name": "Europe (Zurich)",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "lat": 47.37,
+      "lon": 8.54,
+      "zones": {
+        "electricitymaps": "CH",
+        "ember": "CHE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 39.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CHE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-north-1",
+      "provider": "aws",
+      "region": "eu-north-1",
+      "display_name": "Europe (Stockholm)",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "continent": "Europe",
+      "lat": 59.33,
+      "lon": 18.07,
+      "zones": {
+        "electricitymaps": "SE-SE3",
+        "ember": "SWE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 35.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SWE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-south-1",
+      "provider": "aws",
+      "region": "eu-south-1",
+      "display_name": "Europe (Milan)",
+      "city": "Milan",
+      "country": "Italy",
+      "continent": "Europe",
+      "lat": 45.46,
+      "lon": 9.19,
+      "zones": {
+        "electricitymaps": "IT-NO",
+        "ember": "ITA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 284.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ITA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-south-2",
+      "provider": "aws",
+      "region": "eu-south-2",
+      "display_name": "Europe (Spain)",
+      "city": "Aragón",
+      "country": "Spain",
+      "continent": "Europe",
+      "lat": 41.65,
+      "lon": -0.88,
+      "zones": {
+        "electricitymaps": "ES",
+        "ember": "ESP"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Spain); the marker is placed at Aragón, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 154.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ESP",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-west-1",
+      "provider": "aws",
+      "region": "eu-west-1",
+      "display_name": "Europe (Ireland)",
+      "city": "Dublin area",
+      "country": "Ireland",
+      "continent": "Europe",
+      "lat": 53.35,
+      "lon": -6.26,
+      "zones": {
+        "electricitymaps": "IE",
+        "ember": "IRL"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Ireland); the marker is placed at Dublin, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 261.4,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IRL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-west-2",
+      "provider": "aws",
+      "region": "eu-west-2",
+      "display_name": "Europe (London)",
+      "city": "London",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "lat": 51.51,
+      "lon": -0.13,
+      "zones": {
+        "electricitymaps": "GB",
+        "ember": "GBR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 218.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "GBR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:eu-west-3",
+      "provider": "aws",
+      "region": "eu-west-3",
+      "display_name": "Europe (Paris)",
+      "city": "Paris",
+      "country": "France",
+      "continent": "Europe",
+      "lat": 48.86,
+      "lon": 2.35,
+      "zones": {
+        "electricitymaps": "FR",
+        "ember": "FRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 41.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "FRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:il-central-1",
+      "provider": "aws",
+      "region": "il-central-1",
+      "display_name": "Israel (Tel Aviv)",
+      "city": "Tel Aviv",
+      "country": "Israel",
+      "continent": "Asia",
+      "lat": 32.09,
+      "lon": 34.78,
+      "zones": {
+        "electricitymaps": "IL",
+        "ember": "ISR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 492.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ISR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:me-central-1",
+      "provider": "aws",
+      "region": "me-central-1",
+      "display_name": "Middle East (UAE)",
+      "city": "United Arab Emirates",
+      "country": "United Arab Emirates",
+      "continent": "Asia",
+      "lat": 24.45,
+      "lon": 54.38,
+      "zones": {
+        "electricitymaps": "AE",
+        "ember": "ARE"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (UAE); the marker is placed at Abu Dhabi, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 469.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ARE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:me-south-1",
+      "provider": "aws",
+      "region": "me-south-1",
+      "display_name": "Middle East (Bahrain)",
+      "city": "Bahrain",
+      "country": "Bahrain",
+      "continent": "Asia",
+      "lat": 26.07,
+      "lon": 50.56,
+      "zones": {
+        "electricitymaps": "BH",
+        "ember": "BHR"
+      },
+      "confidence": "high",
+      "note": "AWS publishes the country only; the marker is at the country's center.",
+      "intensity": {
+        "value": 902.5,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BHR",
+        "datetime": "2024-01-01T00:00:00Z",
+        "period": "2024",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:mx-central-1",
+      "provider": "aws",
+      "region": "mx-central-1",
+      "display_name": "Mexico (Central)",
+      "city": "Querétaro",
+      "country": "Mexico",
+      "continent": "North America",
+      "lat": 20.59,
+      "lon": -100.39,
+      "zones": {
+        "electricitymaps": "MX",
+        "ember": "MEX"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Mexico (Central)); the marker is placed at Querétaro, which is commonly reported but not confirmed by AWS. Only a national grid zone is used.",
+      "intensity": {
+        "value": 481.4,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "MEX",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:sa-east-1",
+      "provider": "aws",
+      "region": "sa-east-1",
+      "display_name": "South America (Sao Paulo)",
+      "city": "São Paulo",
+      "country": "Brazil",
+      "continent": "South America",
+      "lat": -23.55,
+      "lon": -46.63,
+      "zones": {
+        "electricitymaps": "BR-CS",
+        "ember": "BRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 109.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:us-east-1",
+      "provider": "aws",
+      "region": "us-east-1",
+      "display_name": "US East (N. Virginia)",
+      "city": "Northern Virginia",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 39.04,
+      "lon": -77.49,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "SRVC"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (N. Virginia); the marker is placed at Ashburn, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 270.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "SRVC",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:us-east-2",
+      "provider": "aws",
+      "region": "us-east-2",
+      "display_name": "US East (Ohio)",
+      "city": "Central Ohio",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 40.0,
+      "lon": -83.1,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "RFCW"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (Ohio); the marker is placed at the Columbus area, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 415.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "RFCW",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:us-west-1",
+      "provider": "aws",
+      "region": "us-west-1",
+      "display_name": "US West (N. California)",
+      "city": "Northern California",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 37.35,
+      "lon": -121.95,
+      "zones": {
+        "electricitymaps": "US-CAL-CISO",
+        "ember": "USA",
+        "egrid": "CAMX"
+      },
+      "confidence": "high",
+      "note": "AWS publishes only the area (N. California); the marker is placed at the San Francisco Bay Area, which is commonly reported but not confirmed by AWS.",
+      "intensity": {
+        "value": 195.0,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "CAMX",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "aws:us-west-2",
+      "provider": "aws",
+      "region": "us-west-2",
+      "display_name": "US West (Oregon)",
+      "city": "Eastern Oregon",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 45.84,
+      "lon": -119.7,
+      "zones": {
+        "electricitymaps": "US-NW-BPAT",
+        "ember": "USA",
+        "egrid": "NWPP"
+      },
+      "confidence": "low",
+      "note": "AWS publishes only the area (Oregon); the marker is placed at Boardman, which is commonly reported but not confirmed by AWS. The balancing authority (BPA vs. PacifiCorp West) is not verified.",
+      "intensity": {
+        "value": 288.2,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "NWPP",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:africa-south1",
+      "provider": "gcp",
+      "region": "africa-south1",
+      "display_name": "Johannesburg",
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "continent": "Africa",
+      "lat": -26.2,
+      "lon": 28.05,
+      "zones": {
+        "electricitymaps": "ZA",
+        "ember": "ZAF"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 698.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ZAF",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-east1",
+      "provider": "gcp",
+      "region": "asia-east1",
+      "display_name": "Taiwan",
+      "city": "Changhua County",
+      "country": "Taiwan",
+      "continent": "Asia",
+      "lat": 24.05,
+      "lon": 120.52,
+      "zones": {
+        "electricitymaps": "TW",
+        "ember": "TWN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 633.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "TWN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-east2",
+      "provider": "gcp",
+      "region": "asia-east2",
+      "display_name": "Hong Kong",
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "continent": "Asia",
+      "lat": 22.32,
+      "lon": 114.17,
+      "zones": {
+        "electricitymaps": "HK",
+        "ember": "HKG"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 672.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "HKG",
+        "datetime": "2024-01-01T00:00:00Z",
+        "period": "2024",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-northeast1",
+      "provider": "gcp",
+      "region": "asia-northeast1",
+      "display_name": "Tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "continent": "Asia",
+      "lat": 35.68,
+      "lon": 139.69,
+      "zones": {
+        "electricitymaps": "JP-TK",
+        "ember": "JPN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 473.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "JPN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-northeast2",
+      "provider": "gcp",
+      "region": "asia-northeast2",
+      "display_name": "Osaka",
+      "city": "Osaka",
+      "country": "Japan",
+      "continent": "Asia",
+      "lat": 34.69,
+      "lon": 135.5,
+      "zones": {
+        "electricitymaps": "JP-KN",
+        "ember": "JPN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 473.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "JPN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-northeast3",
+      "provider": "gcp",
+      "region": "asia-northeast3",
+      "display_name": "Seoul",
+      "city": "Seoul",
+      "country": "South Korea",
+      "continent": "Asia",
+      "lat": 37.57,
+      "lon": 126.98,
+      "zones": {
+        "electricitymaps": "KR",
+        "ember": "KOR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 417.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "KOR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-south1",
+      "provider": "gcp",
+      "region": "asia-south1",
+      "display_name": "Mumbai",
+      "city": "Mumbai",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 19.08,
+      "lon": 72.88,
+      "zones": {
+        "electricitymaps": "IN-WE",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-south2",
+      "provider": "gcp",
+      "region": "asia-south2",
+      "display_name": "Delhi",
+      "city": "Delhi",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 28.61,
+      "lon": 77.21,
+      "zones": {
+        "electricitymaps": "IN-NO",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-southeast1",
+      "provider": "gcp",
+      "region": "asia-southeast1",
+      "display_name": "Singapore",
+      "city": "Jurong West",
+      "country": "Singapore",
+      "continent": "Asia",
+      "lat": 1.34,
+      "lon": 103.71,
+      "zones": {
+        "electricitymaps": "SG",
+        "ember": "SGP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 497.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SGP",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-southeast2",
+      "provider": "gcp",
+      "region": "asia-southeast2",
+      "display_name": "Jakarta",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "lat": -6.21,
+      "lon": 106.85,
+      "zones": {
+        "electricitymaps": "ID",
+        "ember": "IDN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 705.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IDN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:asia-southeast3",
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "display_name": "Bangkok",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "continent": "Asia",
+      "lat": 13.76,
+      "lon": 100.5,
+      "zones": {
+        "electricitymaps": "TH",
+        "ember": "THA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 525.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "THA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:australia-southeast1",
+      "provider": "gcp",
+      "region": "australia-southeast1",
+      "display_name": "Sydney",
+      "city": "Sydney",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -33.87,
+      "lon": 151.21,
+      "zones": {
+        "electricitymaps": "AU-NSW",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:australia-southeast2",
+      "provider": "gcp",
+      "region": "australia-southeast2",
+      "display_name": "Melbourne",
+      "city": "Melbourne",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -37.81,
+      "lon": 144.96,
+      "zones": {
+        "electricitymaps": "AU-VIC",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-central2",
+      "provider": "gcp",
+      "region": "europe-central2",
+      "display_name": "Warsaw",
+      "city": "Warsaw",
+      "country": "Poland",
+      "continent": "Europe",
+      "lat": 52.23,
+      "lon": 21.01,
+      "zones": {
+        "electricitymaps": "PL",
+        "ember": "POL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 590.8,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "POL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-north1",
+      "provider": "gcp",
+      "region": "europe-north1",
+      "display_name": "Finland",
+      "city": "Hamina",
+      "country": "Finland",
+      "continent": "Europe",
+      "lat": 60.57,
+      "lon": 27.2,
+      "zones": {
+        "electricitymaps": "FI",
+        "ember": "FIN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 58.8,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "FIN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-north2",
+      "provider": "gcp",
+      "region": "europe-north2",
+      "display_name": "Stockholm",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "continent": "Europe",
+      "lat": 59.33,
+      "lon": 18.07,
+      "zones": {
+        "electricitymaps": "SE-SE3",
+        "ember": "SWE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 35.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SWE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-southwest1",
+      "provider": "gcp",
+      "region": "europe-southwest1",
+      "display_name": "Madrid",
+      "city": "Madrid",
+      "country": "Spain",
+      "continent": "Europe",
+      "lat": 40.42,
+      "lon": -3.7,
+      "zones": {
+        "electricitymaps": "ES",
+        "ember": "ESP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 154.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ESP",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west1",
+      "provider": "gcp",
+      "region": "europe-west1",
+      "display_name": "Belgium",
+      "city": "St. Ghislain",
+      "country": "Belgium",
+      "continent": "Europe",
+      "lat": 50.47,
+      "lon": 3.82,
+      "zones": {
+        "electricitymaps": "BE",
+        "ember": "BEL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 151.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BEL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west10",
+      "provider": "gcp",
+      "region": "europe-west10",
+      "display_name": "Berlin",
+      "city": "Berlin",
+      "country": "Germany",
+      "continent": "Europe",
+      "lat": 52.52,
+      "lon": 13.4,
+      "zones": {
+        "electricitymaps": "DE",
+        "ember": "DEU"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "DEU",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west12",
+      "provider": "gcp",
+      "region": "europe-west12",
+      "display_name": "Turin",
+      "city": "Turin",
+      "country": "Italy",
+      "continent": "Europe",
+      "lat": 45.07,
+      "lon": 7.69,
+      "zones": {
+        "electricitymaps": "IT-NO",
+        "ember": "ITA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 284.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ITA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west2",
+      "provider": "gcp",
+      "region": "europe-west2",
+      "display_name": "London",
+      "city": "London",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "lat": 51.51,
+      "lon": -0.13,
+      "zones": {
+        "electricitymaps": "GB",
+        "ember": "GBR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 218.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "GBR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west3",
+      "provider": "gcp",
+      "region": "europe-west3",
+      "display_name": "Frankfurt",
+      "city": "Frankfurt",
+      "country": "Germany",
+      "continent": "Europe",
+      "lat": 50.11,
+      "lon": 8.68,
+      "zones": {
+        "electricitymaps": "DE",
+        "ember": "DEU"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "DEU",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west4",
+      "provider": "gcp",
+      "region": "europe-west4",
+      "display_name": "Eemshaven",
+      "city": "Eemshaven",
+      "country": "Netherlands",
+      "continent": "Europe",
+      "lat": 53.44,
+      "lon": 6.83,
+      "zones": {
+        "electricitymaps": "NL",
+        "ember": "NLD"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 253.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "NLD",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west6",
+      "provider": "gcp",
+      "region": "europe-west6",
+      "display_name": "Zürich",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "lat": 47.37,
+      "lon": 8.54,
+      "zones": {
+        "electricitymaps": "CH",
+        "ember": "CHE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 39.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CHE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west8",
+      "provider": "gcp",
+      "region": "europe-west8",
+      "display_name": "Milan",
+      "city": "Milan",
+      "country": "Italy",
+      "continent": "Europe",
+      "lat": 45.46,
+      "lon": 9.19,
+      "zones": {
+        "electricitymaps": "IT-NO",
+        "ember": "ITA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 284.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ITA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:europe-west9",
+      "provider": "gcp",
+      "region": "europe-west9",
+      "display_name": "Paris",
+      "city": "Paris",
+      "country": "France",
+      "continent": "Europe",
+      "lat": 48.86,
+      "lon": 2.35,
+      "zones": {
+        "electricitymaps": "FR",
+        "ember": "FRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 41.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "FRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:me-central1",
+      "provider": "gcp",
+      "region": "me-central1",
+      "display_name": "Doha",
+      "city": "Doha",
+      "country": "Qatar",
+      "continent": "Asia",
+      "lat": 25.29,
+      "lon": 51.53,
+      "zones": {
+        "electricitymaps": "QA",
+        "ember": "QAT"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 581.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "QAT",
+        "datetime": "2024-01-01T00:00:00Z",
+        "period": "2024",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:me-central2",
+      "provider": "gcp",
+      "region": "me-central2",
+      "display_name": "Dammam",
+      "city": "Dammam",
+      "country": "Saudi Arabia",
+      "continent": "Asia",
+      "lat": 26.43,
+      "lon": 50.1,
+      "zones": {
+        "electricitymaps": "SA",
+        "ember": "SAU"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 675.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SAU",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:me-west1",
+      "provider": "gcp",
+      "region": "me-west1",
+      "display_name": "Tel Aviv",
+      "city": "Tel Aviv",
+      "country": "Israel",
+      "continent": "Asia",
+      "lat": 32.09,
+      "lon": 34.78,
+      "zones": {
+        "electricitymaps": "IL",
+        "ember": "ISR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 492.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ISR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:northamerica-northeast1",
+      "provider": "gcp",
+      "region": "northamerica-northeast1",
+      "display_name": "Montréal",
+      "city": "Montréal, QC",
+      "country": "Canada",
+      "continent": "North America",
+      "lat": 45.5,
+      "lon": -73.57,
+      "zones": {
+        "electricitymaps": "CA-QC",
+        "ember": "CAN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 191.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CAN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:northamerica-northeast2",
+      "provider": "gcp",
+      "region": "northamerica-northeast2",
+      "display_name": "Toronto",
+      "city": "Toronto, ON",
+      "country": "Canada",
+      "continent": "North America",
+      "lat": 43.65,
+      "lon": -79.38,
+      "zones": {
+        "electricitymaps": "CA-ON",
+        "ember": "CAN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 191.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CAN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:northamerica-south1",
+      "provider": "gcp",
+      "region": "northamerica-south1",
+      "display_name": "Mexico",
+      "city": "Querétaro",
+      "country": "Mexico",
+      "continent": "North America",
+      "lat": 20.59,
+      "lon": -100.39,
+      "zones": {
+        "electricitymaps": "MX",
+        "ember": "MEX"
+      },
+      "confidence": "high",
+      "note": "Only a national grid zone is used.",
+      "intensity": {
+        "value": 481.4,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "MEX",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:southamerica-east1",
+      "provider": "gcp",
+      "region": "southamerica-east1",
+      "display_name": "São Paulo",
+      "city": "Osasco (São Paulo)",
+      "country": "Brazil",
+      "continent": "South America",
+      "lat": -23.53,
+      "lon": -46.79,
+      "zones": {
+        "electricitymaps": "BR-CS",
+        "ember": "BRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 109.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:southamerica-west1",
+      "provider": "gcp",
+      "region": "southamerica-west1",
+      "display_name": "Santiago",
+      "city": "Santiago",
+      "country": "Chile",
+      "continent": "South America",
+      "lat": -33.45,
+      "lon": -70.67,
+      "zones": {
+        "electricitymaps": "CL-SEN",
+        "ember": "CHL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 290.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CHL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-central1",
+      "provider": "gcp",
+      "region": "us-central1",
+      "display_name": "Iowa",
+      "city": "Council Bluffs, IA",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 41.26,
+      "lon": -95.86,
+      "zones": {
+        "electricitymaps": "US-MIDW-MISO",
+        "ember": "USA",
+        "egrid": "MROW"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 420.3,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "MROW",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-east1",
+      "provider": "gcp",
+      "region": "us-east1",
+      "display_name": "South Carolina",
+      "city": "Moncks Corner, SC",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 33.2,
+      "lon": -80.01,
+      "zones": {
+        "electricitymaps": "US-CAR-SC",
+        "ember": "USA",
+        "egrid": "SRVC"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 270.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "SRVC",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-east4",
+      "provider": "gcp",
+      "region": "us-east4",
+      "display_name": "Northern Virginia",
+      "city": "Ashburn, VA",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 39.04,
+      "lon": -77.49,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "SRVC"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 270.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "SRVC",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-east5",
+      "provider": "gcp",
+      "region": "us-east5",
+      "display_name": "Columbus",
+      "city": "Columbus, OH",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 39.96,
+      "lon": -83.0,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "RFCW"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 415.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "RFCW",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-south1",
+      "provider": "gcp",
+      "region": "us-south1",
+      "display_name": "Dallas",
+      "city": "Dallas, TX",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 32.78,
+      "lon": -96.8,
+      "zones": {
+        "electricitymaps": "US-TEX-ERCO",
+        "ember": "USA",
+        "egrid": "ERCT"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "ERCT",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-west1",
+      "provider": "gcp",
+      "region": "us-west1",
+      "display_name": "Oregon",
+      "city": "The Dalles, OR",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 45.59,
+      "lon": -121.18,
+      "zones": {
+        "electricitymaps": "US-NW-BPAT",
+        "ember": "USA",
+        "egrid": "NWPP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 288.2,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "NWPP",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-west2",
+      "provider": "gcp",
+      "region": "us-west2",
+      "display_name": "Los Angeles",
+      "city": "Los Angeles, CA",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 34.05,
+      "lon": -118.24,
+      "zones": {
+        "electricitymaps": "US-CAL-LDWP",
+        "ember": "USA",
+        "egrid": "CAMX"
+      },
+      "confidence": "low",
+      "note": "The site could be in LADWP or CAISO territory; not verified.",
+      "intensity": {
+        "value": 195.0,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "CAMX",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-west3",
+      "provider": "gcp",
+      "region": "us-west3",
+      "display_name": "Salt Lake City",
+      "city": "Salt Lake City, UT",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 40.76,
+      "lon": -111.89,
+      "zones": {
+        "electricitymaps": "US-NW-PACE",
+        "ember": "USA",
+        "egrid": "NWPP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 288.2,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "NWPP",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "gcp:us-west4",
+      "provider": "gcp",
+      "region": "us-west4",
+      "display_name": "Las Vegas",
+      "city": "Las Vegas, NV",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 36.17,
+      "lon": -115.14,
+      "zones": {
+        "electricitymaps": "US-NW-NEVP",
+        "ember": "USA"
+      },
+      "confidence": "low",
+      "note": "eGRID subregion for southern Nevada not confirmed (AZNM or NWPP).",
+      "intensity": null
+    },
+    {
+      "id": "azure:australiacentral",
+      "provider": "azure",
+      "region": "australiacentral",
+      "display_name": "Australia Central",
+      "city": "Canberra",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -35.28,
+      "lon": 149.13,
+      "zones": {
+        "electricitymaps": "AU-NSW",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": "The ACT is part of the NSW region of Australia's grid.",
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:australiacentral2",
+      "provider": "azure",
+      "region": "australiacentral2",
+      "display_name": "Australia Central 2",
+      "city": "Canberra",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -35.28,
+      "lon": 149.13,
+      "zones": {
+        "electricitymaps": "AU-NSW",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": "The ACT is part of the NSW region of Australia's grid.",
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:australiaeast",
+      "provider": "azure",
+      "region": "australiaeast",
+      "display_name": "Australia East",
+      "city": "New South Wales",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -33.87,
+      "lon": 151.21,
+      "zones": {
+        "electricitymaps": "AU-NSW",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (New South Wales); the marker is placed at Sydney, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:australiasoutheast",
+      "provider": "azure",
+      "region": "australiasoutheast",
+      "display_name": "Australia Southeast",
+      "city": "Victoria",
+      "country": "Australia",
+      "continent": "Oceania",
+      "lat": -37.81,
+      "lon": 144.96,
+      "zones": {
+        "electricitymaps": "AU-VIC",
+        "ember": "AUS"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Victoria); the marker is placed at Melbourne, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 518.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:austriaeast",
+      "provider": "azure",
+      "region": "austriaeast",
+      "display_name": "Austria East",
+      "city": "Vienna",
+      "country": "Austria",
+      "continent": "Europe",
+      "lat": 48.21,
+      "lon": 16.37,
+      "zones": {
+        "electricitymaps": "AT",
+        "ember": "AUT"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 116.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "AUT",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:belgiumcentral",
+      "provider": "azure",
+      "region": "belgiumcentral",
+      "display_name": "Belgium Central",
+      "city": "Brussels",
+      "country": "Belgium",
+      "continent": "Europe",
+      "lat": 50.85,
+      "lon": 4.35,
+      "zones": {
+        "electricitymaps": "BE",
+        "ember": "BEL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 151.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BEL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:brazilsouth",
+      "provider": "azure",
+      "region": "brazilsouth",
+      "display_name": "Brazil South",
+      "city": "São Paulo State",
+      "country": "Brazil",
+      "continent": "South America",
+      "lat": -23.0,
+      "lon": -47.1,
+      "zones": {
+        "electricitymaps": "BR-CS",
+        "ember": "BRA"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Sao Paulo State); the marker is placed at the Campinas area, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 109.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:brazilsoutheast",
+      "provider": "azure",
+      "region": "brazilsoutheast",
+      "display_name": "Brazil Southeast",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "continent": "South America",
+      "lat": -22.91,
+      "lon": -43.17,
+      "zones": {
+        "electricitymaps": "BR-CS",
+        "ember": "BRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 109.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "BRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:canadacentral",
+      "provider": "azure",
+      "region": "canadacentral",
+      "display_name": "Canada Central",
+      "city": "Toronto",
+      "country": "Canada",
+      "continent": "North America",
+      "lat": 43.65,
+      "lon": -79.38,
+      "zones": {
+        "electricitymaps": "CA-ON",
+        "ember": "CAN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 191.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CAN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:canadaeast",
+      "provider": "azure",
+      "region": "canadaeast",
+      "display_name": "Canada East",
+      "city": "Québec",
+      "country": "Canada",
+      "continent": "North America",
+      "lat": 46.81,
+      "lon": -71.21,
+      "zones": {
+        "electricitymaps": "CA-QC",
+        "ember": "CAN"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Quebec); the marker is placed at Québec City, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 191.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CAN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:centralindia",
+      "provider": "azure",
+      "region": "centralindia",
+      "display_name": "Central India",
+      "city": "Pune",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 18.52,
+      "lon": 73.86,
+      "zones": {
+        "electricitymaps": "IN-WE",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:centralus",
+      "provider": "azure",
+      "region": "centralus",
+      "display_name": "Central US",
+      "city": "Iowa",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 41.59,
+      "lon": -93.62,
+      "zones": {
+        "electricitymaps": "US-MIDW-MISO",
+        "ember": "USA",
+        "egrid": "MROW"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Iowa); the marker is placed at the Des Moines area, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 420.3,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "MROW",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:chilecentral",
+      "provider": "azure",
+      "region": "chilecentral",
+      "display_name": "Chile Central",
+      "city": "Santiago",
+      "country": "Chile",
+      "continent": "South America",
+      "lat": -33.45,
+      "lon": -70.67,
+      "zones": {
+        "electricitymaps": "CL-SEN",
+        "ember": "CHL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 290.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CHL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:denmarkeast",
+      "provider": "azure",
+      "region": "denmarkeast",
+      "display_name": "Denmark East",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "continent": "Europe",
+      "lat": 55.68,
+      "lon": 12.57,
+      "zones": {
+        "electricitymaps": "DK-DK2",
+        "ember": "DNK"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 112.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "DNK",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:eastasia",
+      "provider": "azure",
+      "region": "eastasia",
+      "display_name": "East Asia",
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "continent": "Asia",
+      "lat": 22.32,
+      "lon": 114.17,
+      "zones": {
+        "electricitymaps": "HK",
+        "ember": "HKG"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 672.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "HKG",
+        "datetime": "2024-01-01T00:00:00Z",
+        "period": "2024",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:eastus",
+      "provider": "azure",
+      "region": "eastus",
+      "display_name": "East US",
+      "city": "Virginia",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 36.67,
+      "lon": -78.39,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "SRVC"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Virginia); the marker is placed at Boydton, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 270.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "SRVC",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:eastus2",
+      "provider": "azure",
+      "region": "eastus2",
+      "display_name": "East US 2",
+      "city": "Virginia",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 36.67,
+      "lon": -78.39,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "SRVC"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Virginia); the marker is placed at Boydton, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 270.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "SRVC",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:francecentral",
+      "provider": "azure",
+      "region": "francecentral",
+      "display_name": "France Central",
+      "city": "Paris",
+      "country": "France",
+      "continent": "Europe",
+      "lat": 48.86,
+      "lon": 2.35,
+      "zones": {
+        "electricitymaps": "FR",
+        "ember": "FRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 41.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "FRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:francesouth",
+      "provider": "azure",
+      "region": "francesouth",
+      "display_name": "France South",
+      "city": "Marseille",
+      "country": "France",
+      "continent": "Europe",
+      "lat": 43.3,
+      "lon": 5.37,
+      "zones": {
+        "electricitymaps": "FR",
+        "ember": "FRA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 41.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "FRA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:germanynorth",
+      "provider": "azure",
+      "region": "germanynorth",
+      "display_name": "Germany North",
+      "city": "Berlin",
+      "country": "Germany",
+      "continent": "Europe",
+      "lat": 52.52,
+      "lon": 13.4,
+      "zones": {
+        "electricitymaps": "DE",
+        "ember": "DEU"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "DEU",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:germanywestcentral",
+      "provider": "azure",
+      "region": "germanywestcentral",
+      "display_name": "Germany West Central",
+      "city": "Frankfurt",
+      "country": "Germany",
+      "continent": "Europe",
+      "lat": 50.11,
+      "lon": 8.68,
+      "zones": {
+        "electricitymaps": "DE",
+        "ember": "DEU"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "DEU",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:indiasouthcentral",
+      "provider": "azure",
+      "region": "indiasouthcentral",
+      "display_name": "India South Central",
+      "city": "Hyderabad",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 17.39,
+      "lon": 78.49,
+      "zones": {
+        "electricitymaps": "IN-SO",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:indonesiacentral",
+      "provider": "azure",
+      "region": "indonesiacentral",
+      "display_name": "Indonesia Central",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "lat": -6.21,
+      "lon": 106.85,
+      "zones": {
+        "electricitymaps": "ID",
+        "ember": "IDN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 705.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IDN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:israelcentral",
+      "provider": "azure",
+      "region": "israelcentral",
+      "display_name": "Israel Central",
+      "city": "Israel",
+      "country": "Israel",
+      "continent": "Asia",
+      "lat": 32.09,
+      "lon": 34.78,
+      "zones": {
+        "electricitymaps": "IL",
+        "ember": "ISR"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes the country only; the marker is at Tel Aviv.",
+      "intensity": {
+        "value": 492.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ISR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:italynorth",
+      "provider": "azure",
+      "region": "italynorth",
+      "display_name": "Italy North",
+      "city": "Milan",
+      "country": "Italy",
+      "continent": "Europe",
+      "lat": 45.46,
+      "lon": 9.19,
+      "zones": {
+        "electricitymaps": "IT-NO",
+        "ember": "ITA"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 284.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ITA",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:japaneast",
+      "provider": "azure",
+      "region": "japaneast",
+      "display_name": "Japan East",
+      "city": "Tokyo, Saitama",
+      "country": "Japan",
+      "continent": "Asia",
+      "lat": 35.68,
+      "lon": 139.69,
+      "zones": {
+        "electricitymaps": "JP-TK",
+        "ember": "JPN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 473.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "JPN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:japanwest",
+      "provider": "azure",
+      "region": "japanwest",
+      "display_name": "Japan West",
+      "city": "Osaka",
+      "country": "Japan",
+      "continent": "Asia",
+      "lat": 34.69,
+      "lon": 135.5,
+      "zones": {
+        "electricitymaps": "JP-KN",
+        "ember": "JPN"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 473.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "JPN",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:koreacentral",
+      "provider": "azure",
+      "region": "koreacentral",
+      "display_name": "Korea Central",
+      "city": "Seoul",
+      "country": "South Korea",
+      "continent": "Asia",
+      "lat": 37.57,
+      "lon": 126.98,
+      "zones": {
+        "electricitymaps": "KR",
+        "ember": "KOR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 417.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "KOR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:koreasouth",
+      "provider": "azure",
+      "region": "koreasouth",
+      "display_name": "Korea South",
+      "city": "Busan",
+      "country": "South Korea",
+      "continent": "Asia",
+      "lat": 35.18,
+      "lon": 129.08,
+      "zones": {
+        "electricitymaps": "KR",
+        "ember": "KOR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 417.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "KOR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:malaysiawest",
+      "provider": "azure",
+      "region": "malaysiawest",
+      "display_name": "Malaysia West",
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "lat": 3.14,
+      "lon": 101.69,
+      "zones": {
+        "electricitymaps": "MY-WM",
+        "ember": "MYS"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 601.3,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "MYS",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:mexicocentral",
+      "provider": "azure",
+      "region": "mexicocentral",
+      "display_name": "Mexico Central",
+      "city": "Querétaro State",
+      "country": "Mexico",
+      "continent": "North America",
+      "lat": 20.59,
+      "lon": -100.39,
+      "zones": {
+        "electricitymaps": "MX",
+        "ember": "MEX"
+      },
+      "confidence": "high",
+      "note": "Only a national grid zone is used.",
+      "intensity": {
+        "value": 481.4,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "MEX",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:newzealandnorth",
+      "provider": "azure",
+      "region": "newzealandnorth",
+      "display_name": "New Zealand North",
+      "city": "Auckland",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "lat": -36.85,
+      "lon": 174.76,
+      "zones": {
+        "electricitymaps": "NZ",
+        "ember": "NZL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 96.2,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "NZL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:northcentralus",
+      "provider": "azure",
+      "region": "northcentralus",
+      "display_name": "North Central US",
+      "city": "Illinois",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 41.88,
+      "lon": -87.63,
+      "zones": {
+        "electricitymaps": "US-MIDA-PJM",
+        "ember": "USA",
+        "egrid": "RFCW"
+      },
+      "confidence": "low",
+      "note": "Microsoft publishes only the area (Illinois); the marker is placed at the Chicago area, which is commonly reported but not confirmed by Microsoft. Northern Illinois (ComEd) is in PJM; the rest of the state is mostly MISO.",
+      "intensity": {
+        "value": 415.5,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "RFCW",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:northeurope",
+      "provider": "azure",
+      "region": "northeurope",
+      "display_name": "North Europe",
+      "city": "Ireland",
+      "country": "Ireland",
+      "continent": "Europe",
+      "lat": 53.35,
+      "lon": -6.26,
+      "zones": {
+        "electricitymaps": "IE",
+        "ember": "IRL"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Ireland); the marker is placed at Dublin, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 261.4,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IRL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:norwayeast",
+      "provider": "azure",
+      "region": "norwayeast",
+      "display_name": "Norway East",
+      "city": "Norway",
+      "country": "Norway",
+      "continent": "Europe",
+      "lat": 59.91,
+      "lon": 10.75,
+      "zones": {
+        "electricitymaps": "NO-NO1",
+        "ember": "NOR"
+      },
+      "confidence": "low",
+      "note": "Microsoft publishes only the area (Norway); the marker is placed at Oslo, which is commonly reported but not confirmed by Microsoft. Norway has five bidding zones, so the zone depends on the site.",
+      "intensity": {
+        "value": 28.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "NOR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:norwaywest",
+      "provider": "azure",
+      "region": "norwaywest",
+      "display_name": "Norway West",
+      "city": "Norway",
+      "country": "Norway",
+      "continent": "Europe",
+      "lat": 58.97,
+      "lon": 5.73,
+      "zones": {
+        "electricitymaps": "NO-NO2",
+        "ember": "NOR"
+      },
+      "confidence": "low",
+      "note": "Microsoft publishes only the area (Norway); the marker is placed at Stavanger, which is commonly reported but not confirmed by Microsoft. Norway has five bidding zones, so the zone depends on the site.",
+      "intensity": {
+        "value": 28.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "NOR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:polandcentral",
+      "provider": "azure",
+      "region": "polandcentral",
+      "display_name": "Poland Central",
+      "city": "Warsaw",
+      "country": "Poland",
+      "continent": "Europe",
+      "lat": 52.23,
+      "lon": 21.01,
+      "zones": {
+        "electricitymaps": "PL",
+        "ember": "POL"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 590.8,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "POL",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:qatarcentral",
+      "provider": "azure",
+      "region": "qatarcentral",
+      "display_name": "Qatar Central",
+      "city": "Doha",
+      "country": "Qatar",
+      "continent": "Asia",
+      "lat": 25.29,
+      "lon": 51.53,
+      "zones": {
+        "electricitymaps": "QA",
+        "ember": "QAT"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 581.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "QAT",
+        "datetime": "2024-01-01T00:00:00Z",
+        "period": "2024",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:southafricanorth",
+      "provider": "azure",
+      "region": "southafricanorth",
+      "display_name": "South Africa North",
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "continent": "Africa",
+      "lat": -26.2,
+      "lon": 28.05,
+      "zones": {
+        "electricitymaps": "ZA",
+        "ember": "ZAF"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 698.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ZAF",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:southafricawest",
+      "provider": "azure",
+      "region": "southafricawest",
+      "display_name": "South Africa West",
+      "city": "Cape Town",
+      "country": "South Africa",
+      "continent": "Africa",
+      "lat": -33.92,
+      "lon": 18.42,
+      "zones": {
+        "electricitymaps": "ZA",
+        "ember": "ZAF"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 698.9,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ZAF",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:southcentralus",
+      "provider": "azure",
+      "region": "southcentralus",
+      "display_name": "South Central US",
+      "city": "Texas",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 29.42,
+      "lon": -98.49,
+      "zones": {
+        "electricitymaps": "US-TEX-ERCO",
+        "ember": "USA",
+        "egrid": "ERCT"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Texas); the marker is placed at San Antonio, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 334.1,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "ERCT",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:southeastasia",
+      "provider": "azure",
+      "region": "southeastasia",
+      "display_name": "Southeast Asia",
+      "city": "Singapore",
+      "country": "Singapore",
+      "continent": "Asia",
+      "lat": 1.35,
+      "lon": 103.82,
+      "zones": {
+        "electricitymaps": "SG",
+        "ember": "SGP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 497.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SGP",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:southindia",
+      "provider": "azure",
+      "region": "southindia",
+      "display_name": "South India",
+      "city": "Chennai",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 13.08,
+      "lon": 80.27,
+      "zones": {
+        "electricitymaps": "IN-SO",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:spaincentral",
+      "provider": "azure",
+      "region": "spaincentral",
+      "display_name": "Spain Central",
+      "city": "Madrid",
+      "country": "Spain",
+      "continent": "Europe",
+      "lat": 40.42,
+      "lon": -3.7,
+      "zones": {
+        "electricitymaps": "ES",
+        "ember": "ESP"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 154.1,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ESP",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:swedencentral",
+      "provider": "azure",
+      "region": "swedencentral",
+      "display_name": "Sweden Central",
+      "city": "Gävle",
+      "country": "Sweden",
+      "continent": "Europe",
+      "lat": 60.67,
+      "lon": 17.14,
+      "zones": {
+        "electricitymaps": "SE-SE3",
+        "ember": "SWE"
+      },
+      "confidence": "high",
+      "note": "Gävle is near the SE2/SE3 bidding-zone border; Electricity Maps' SE2 zone lies entirely north of 60.77°N, so Gävle (60.67°N) is in SE3.",
+      "intensity": {
+        "value": 35.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "SWE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:switzerlandnorth",
+      "provider": "azure",
+      "region": "switzerlandnorth",
+      "display_name": "Switzerland North",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "lat": 47.37,
+      "lon": 8.54,
+      "zones": {
+        "electricitymaps": "CH",
+        "ember": "CHE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 39.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CHE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:switzerlandwest",
+      "provider": "azure",
+      "region": "switzerlandwest",
+      "display_name": "Switzerland West",
+      "city": "Geneva",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "lat": 46.2,
+      "lon": 6.14,
+      "zones": {
+        "electricitymaps": "CH",
+        "ember": "CHE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 39.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "CHE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:uaecentral",
+      "provider": "azure",
+      "region": "uaecentral",
+      "display_name": "UAE Central",
+      "city": "Abu Dhabi",
+      "country": "United Arab Emirates",
+      "continent": "Asia",
+      "lat": 24.45,
+      "lon": 54.38,
+      "zones": {
+        "electricitymaps": "AE",
+        "ember": "ARE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 469.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ARE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:uaenorth",
+      "provider": "azure",
+      "region": "uaenorth",
+      "display_name": "UAE North",
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "continent": "Asia",
+      "lat": 25.2,
+      "lon": 55.27,
+      "zones": {
+        "electricitymaps": "AE",
+        "ember": "ARE"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 469.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "ARE",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:uksouth",
+      "provider": "azure",
+      "region": "uksouth",
+      "display_name": "UK South",
+      "city": "London",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "lat": 51.51,
+      "lon": -0.13,
+      "zones": {
+        "electricitymaps": "GB",
+        "ember": "GBR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 218.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "GBR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:ukwest",
+      "provider": "azure",
+      "region": "ukwest",
+      "display_name": "UK West",
+      "city": "Cardiff",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "lat": 51.48,
+      "lon": -3.18,
+      "zones": {
+        "electricitymaps": "GB",
+        "ember": "GBR"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 218.0,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "GBR",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:westcentralus",
+      "provider": "azure",
+      "region": "westcentralus",
+      "display_name": "West Central US",
+      "city": "Wyoming",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 41.14,
+      "lon": -104.82,
+      "zones": {
+        "electricitymaps": "US-NW-WACM",
+        "ember": "USA",
+        "egrid": "RMPA"
+      },
+      "confidence": "low",
+      "note": "Microsoft publishes only the area (Wyoming); the marker is placed at Cheyenne, which is commonly reported but not confirmed by Microsoft. Balancing authority and eGRID subregion not verified.",
+      "intensity": {
+        "value": 472.9,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "RMPA",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:westeurope",
+      "provider": "azure",
+      "region": "westeurope",
+      "display_name": "West Europe",
+      "city": "Netherlands",
+      "country": "Netherlands",
+      "continent": "Europe",
+      "lat": 52.37,
+      "lon": 4.9,
+      "zones": {
+        "electricitymaps": "NL",
+        "ember": "NLD"
+      },
+      "confidence": "high",
+      "note": "Microsoft publishes only the area (Netherlands); the marker is placed at the Amsterdam area, which is commonly reported but not confirmed by Microsoft.",
+      "intensity": {
+        "value": 253.6,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "NLD",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:westindia",
+      "provider": "azure",
+      "region": "westindia",
+      "display_name": "West India",
+      "city": "Mumbai",
+      "country": "India",
+      "continent": "Asia",
+      "lat": 19.08,
+      "lon": 72.88,
+      "zones": {
+        "electricitymaps": "IN-WE",
+        "ember": "IND"
+      },
+      "confidence": "high",
+      "note": null,
+      "intensity": {
+        "value": 665.7,
+        "signal_type": "static_annual",
+        "source": "ember",
+        "zone": "IND",
+        "datetime": "2025-01-01T00:00:00Z",
+        "period": "2025",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:westus",
+      "provider": "azure",
+      "region": "westus",
+      "display_name": "West US",
+      "city": "California",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 37.35,
+      "lon": -121.95,
+      "zones": {
+        "electricitymaps": "US-CAL-CISO",
+        "ember": "USA",
+        "egrid": "CAMX"
+      },
+      "confidence": "low",
+      "note": "Microsoft publishes only the area (California); the marker is placed at the San Francisco Bay Area, which is commonly reported but not confirmed by Microsoft. Most of California is CAISO, but not all of it.",
+      "intensity": {
+        "value": 195.0,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "CAMX",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:westus2",
+      "provider": "azure",
+      "region": "westus2",
+      "display_name": "West US 2",
+      "city": "Washington",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 47.23,
+      "lon": -119.85,
+      "zones": {
+        "electricitymaps": "US-NW-GCPD",
+        "ember": "USA",
+        "egrid": "NWPP"
+      },
+      "confidence": "low",
+      "note": "Microsoft publishes only the area (Washington); the marker is placed at Quincy, which is commonly reported but not confirmed by Microsoft. Several utilities serve central Washington; zone not verified.",
+      "intensity": {
+        "value": 288.2,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "NWPP",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    },
+    {
+      "id": "azure:westus3",
+      "provider": "azure",
+      "region": "westus3",
+      "display_name": "West US 3",
+      "city": "Phoenix",
+      "country": "United States",
+      "continent": "North America",
+      "lat": 33.45,
+      "lon": -112.07,
+      "zones": {
+        "electricitymaps": "US-SW-AZPS",
+        "ember": "USA",
+        "egrid": "AZNM"
+      },
+      "confidence": "low",
+      "note": "Phoenix is split between APS (AZPS) and SRP territory; zone not verified.",
+      "intensity": {
+        "value": 320.3,
+        "signal_type": "static_annual",
+        "source": "egrid",
+        "zone": "AZNM",
+        "datetime": "2023-01-01T00:00:00Z",
+        "period": "2023",
+        "is_estimate": true,
+        "estimation_method": null,
+        "fallback": false,
+        "fallback_reason": null
+      }
+    }
+  ]
+}

@@ -12,10 +12,11 @@ dependencies = ["PyYAML>=6"]
 # License: not chosen yet (see the project plan's open questions).
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "openpyxl>=3.1"]
+update = ["openpyxl>=3.1"]
 
 [tool.setuptools]
-packages = ["rcci"]
+packages = ["rcci", "rcci.providers"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
