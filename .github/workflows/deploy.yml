@@ -4,10 +4,12 @@ name: Deploy to GitHub Pages
 # one-time Pages setting and where data/latest.json comes from.
 on:
   workflow_dispatch:
-  # Proposed refresh, off for now: 06:17 UTC on the 1st of each month. The
-  # data is annual, so this only picks up new yearly figures and corrections.
-  # schedule:
-  #   - cron: "17 6 1 * *"
+  # Proposed automatic deployment, off for now: publish whenever new data or
+  # page changes reach main. A cron schedule would only republish the same
+  # committed data/latest.json.
+  # push:
+  #   branches: [main]
+  #   paths: ["data/latest.json", "site/**"]
 
 permissions:
   contents: read

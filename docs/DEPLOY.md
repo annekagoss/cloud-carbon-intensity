@@ -6,10 +6,9 @@ someone starts it, and only from `main`. **A run makes the page public.**
 
 ## Before the first deployment
 
-1. **Real data.** The workflow needs a real `data/latest.json` in the format
-   of [LATEST_JSON.md](LATEST_JSON.md), and the script that makes it isn't on
-   `main` yet. Until it is, the workflow stops at "Assemble" and publishes
-   nothing. It also refuses files with `is_sample: true`.
+1. **Real data.** The workflow publishes the `data/latest.json` committed on
+   `main`. It stops at "Assemble" and publishes nothing if the file is missing,
+   unusable by the page, or sample data (`is_sample: true`).
 2. **Pages setting (once).** In the repository, open
    [Settings → Pages](https://github.com/annekagoss/cloud-carbon-intensity/settings/pages)
    and under "Build and deployment", set **Source** to **GitHub Actions**.
@@ -20,18 +19,15 @@ Open [Actions → Deploy to GitHub Pages](https://github.com/annekagoss/cloud-ca
 choose **Run workflow** and keep the branch on `main`. The run's `deploy` job
 links to the live page.
 
-## Scheduled refresh (proposed, off)
+## Automatic deployment (proposed, off)
 
-The data is annual, so a monthly run is enough to pick up new yearly figures
-and corrections. To turn it on, uncomment `schedule` in the workflow. It's
-only useful if the workflow regenerates the data on each run. Two things to
-know first:
+The data is annual and `data/latest.json` is committed after review, so a
+timed schedule would only republish the same file. Instead, the workflow has a
+commented-out `push` trigger that deploys when `data/latest.json` or `site/`
+changes on `main`. Uncomment it once the page is meant to be public.
 
-- `stale_after_minutes` in `latest.json` must be longer than the time between
-  refreshes. The default is 180 minutes, which would make the page show a
-  "data is out of date" warning almost all the time.
-- GitHub turns off scheduled workflows in public repositories after 60 days
-  without repository activity.
+New yearly figures still need someone to update and commit the data. A check
+once or twice a year is enough.
 
 ## Check a build locally
 

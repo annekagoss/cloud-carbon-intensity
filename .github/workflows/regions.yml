@@ -1,0 +1,50 @@
+name: Python and regions
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # electricitymaps-contrib commit whose config/zones the region mapping was
+  # checked against. Read in place, never copied (it's AGPL). Bump it to
+  # re-check zone codes against newer zone definitions.
+  ELECTRICITYMAPS_COMMIT: b7469384a70f60b31030a98ad5e4e481f495f458
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Fetch Electricity Maps zone definitions
+        run: |
+          dir="$RUNNER_TEMP/electricitymaps-contrib"
+          git init -q "$dir"
+          git -C "$dir" remote add origin https://github.com/electricitymaps/electricitymaps-contrib
+          git -C "$dir" sparse-checkout set config/zones
+          git -C "$dir" fetch -q --depth 1 --filter=blob:none origin "$ELECTRICITYMAPS_COMMIT"
+          git -C "$dir" checkout -q FETCH_HEAD
+          echo "ELECTRICITYMAPS_CONFIG=$dir/config/zones" >> "$GITHUB_ENV"
+
+      - name: Validate data/regions.yaml
+        run: python scripts/validate_regions.py --electricitymaps-config "$ELECTRICITYMAPS_CONFIG"
+
+      - name: Tests
+        run: python -m pytest tests/test_regions.py -q
