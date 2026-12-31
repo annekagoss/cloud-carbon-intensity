@@ -307,6 +307,7 @@ function renderNotices() {
       body: "Each region shows its grid's average for a recent year. At any given hour the real value can be much higher or lower.",
     });
   }
+  if (s.notice) notices.push({ kind: "info", title: "Comparing regions.", body: s.notice });
   dom.notices.replaceChildren(...notices.map(notice));
 }
 

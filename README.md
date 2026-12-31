@@ -4,11 +4,10 @@ A WIP web page that shows every public AWS, Google Cloud and Azure
 region on a map, colored by the carbon intensity of its local electricity
 grid, with a ranked list of the cleanest regions.
 
-**Status:** the page itself (`site/`) is built and tested against **synthetic
-sample data**. The region → grid-zone dataset (`data/regions.yaml`, 134
-regions) is done. The data providers (starting with annual averages),
-scheduled refresh and deployment are still to do, so there is no live URL
-yet.
+**Status:** the page shows **annual averages** (not live data) for 133 of the
+134 regions in `data/regions.yaml`: EPA eGRID for US regions and Ember for
+all others. Live data, scheduled refresh and deployment are still to do, so
+there is no live URL yet.
 
 ## What the page does
 
@@ -40,9 +39,9 @@ npm start -- --port 3000                      # another port
 npm start -- --data path/to/latest.json       # serve a specific data file
 ```
 
-If `data/latest.json` doesn't exist, the server uses the committed sample
-(`data/sample/latest.json`) with its timestamps moved to the current hour.
-The page still labels it "Sample data".
+`npm start` serves the committed `data/latest.json` (annual averages). Add
+`-- --sample` for the synthetic sample, which has live-style readings and edge
+cases; the page labels it "Sample data".
 
 ## Region dataset
 
@@ -55,6 +54,17 @@ python scripts/validate_regions.py
 # also check zone codes and coordinates against Electricity Maps' zones:
 python scripts/validate_regions.py --electricitymaps-config path/to/electricitymaps-contrib/config/zones
 ```
+
+## Update the data
+
+```sh
+pip install -e ".[update]"
+python scripts/update_annual_factors.py   # download Ember and eGRID into data/annual/
+python scripts/build_latest.py            # write data/latest.json
+```
+
+The second script reads only committed files, so it needs no network access
+or API key. Commit `data/annual/` and `data/latest.json` together.
 
 ## Tests
 
@@ -72,11 +82,13 @@ All of these run in CI (`.github/workflows/`).
 
 ```
 site/        static page: index.html, css/, js/ (ES modules, no build step), vendor/
-data/        regions.yaml (region → grid zones); sample/ synthetic latest.json used by tests
-rcci/        Python package: region dataset loading and validation (providers to come)
-scripts/     serve_site.mjs (npm start), validate_regions.py, make_sample_latest.py
+data/        latest.json (what the page shows); regions.yaml (region → grid zones);
+             annual/ (extracts from Ember and eGRID); sample/ synthetic latest.json used by tests
+rcci/        Python package: region dataset loading, annual-average providers, snapshot builder
+scripts/     update_annual_factors.py, build_latest.py, serve_site.mjs (npm start),
+             validate_regions.py, make_sample_latest.py
 docs/        LATEST_JSON.md, METHODOLOGY.md, DATA_SOURCES.md
-tests/       test_regions.py; site/ unit and browser tests
+tests/       test_regions.py, test_annual.py; site/ unit and browser tests
 ```
 
 ## Deploy
@@ -92,8 +104,9 @@ A GitHub Pages workflow publishes the page when started by hand. See
   confidence.
 - Grid intensity is not a cloud provider's own footprint. Renewable energy
   purchases are not reflected.
-- The current sample data, including its region list, is illustrative and
-  unverified.
+- US values (EPA eGRID) count power-plant emissions only, and values elsewhere
+  (Ember) are lifecycle estimates, so the two aren't strictly comparable.
+- Outside the US, every region in a country gets the national average.
 
 See [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
