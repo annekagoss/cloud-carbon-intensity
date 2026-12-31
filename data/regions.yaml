@@ -1,0 +1,2242 @@
+# Public cloud regions and the electricity grid each one draws from.
+#
+# Scope: every region in the commercial partition of AWS (not China, GovCloud
+# or sovereign clouds), every public Google Cloud region, and every region in
+# the Azure public cloud (including restricted-access ones, marked
+# `restricted: true`). Checked October 2026; see docs/DATA_SOURCES.md.
+#
+# Fields
+#   provider, region, display_name   From the provider's own published list.
+#   city, country, continent         Approximate location. Providers don't
+#                                    publish exact data center sites; `note`
+#                                    says when only an area is published.
+#   lat, lon                         WGS 84, about city-level (±50 km).
+#   electricitymaps_zone             Electricity Maps zone key (live data).
+#   watttime_region                  WattTime region (not mapped yet).
+#   ember_country                    ISO 3166-1 alpha-3, for Ember's yearly
+#                                    country data (annual averages).
+#   egrid_subregion                  US only: EPA eGRID subregion acronym
+#                                    (annual averages).
+#   restricted                       Azure regions that need an access request.
+#   confidence                       high | low. `low` = the location or the
+#                                    grid-zone mapping is uncertain; `note`
+#                                    says why.
+#   sources                          Where the region and its location come
+#                                    from. Zone codes are checked against
+#                                    Electricity Maps' zone list by
+#                                    scripts/validate_regions.py.
+#
+# Validate with:  python scripts/validate_regions.py
+
+- provider: aws
+  region: af-south-1
+  display_name: Africa (Cape Town)
+  city: Cape Town
+  country: South Africa
+  continent: Africa
+  lat: -33.92
+  lon: 18.42
+  electricitymaps_zone: ZA
+  watttime_region: null
+  ember_country: ZAF
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-east-1
+  display_name: Asia Pacific (Hong Kong)
+  city: Hong Kong
+  country: Hong Kong
+  continent: Asia
+  lat: 22.32
+  lon: 114.17
+  electricitymaps_zone: HK
+  watttime_region: null
+  ember_country: HKG
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-east-2
+  display_name: Asia Pacific (Taipei)
+  city: Taipei
+  country: Taiwan
+  continent: Asia
+  lat: 25.03
+  lon: 121.57
+  electricitymaps_zone: TW
+  watttime_region: null
+  ember_country: TWN
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-northeast-1
+  display_name: Asia Pacific (Tokyo)
+  city: Tokyo
+  country: Japan
+  continent: Asia
+  lat: 35.68
+  lon: 139.69
+  electricitymaps_zone: JP-TK
+  watttime_region: null
+  ember_country: JPN
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-northeast-2
+  display_name: Asia Pacific (Seoul)
+  city: Seoul
+  country: South Korea
+  continent: Asia
+  lat: 37.57
+  lon: 126.98
+  electricitymaps_zone: KR
+  watttime_region: null
+  ember_country: KOR
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-northeast-3
+  display_name: Asia Pacific (Osaka)
+  city: Osaka
+  country: Japan
+  continent: Asia
+  lat: 34.69
+  lon: 135.5
+  electricitymaps_zone: JP-KN
+  watttime_region: null
+  ember_country: JPN
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-south-1
+  display_name: Asia Pacific (Mumbai)
+  city: Mumbai
+  country: India
+  continent: Asia
+  lat: 19.08
+  lon: 72.88
+  electricitymaps_zone: IN-WE
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-south-2
+  display_name: Asia Pacific (Hyderabad)
+  city: Hyderabad
+  country: India
+  continent: Asia
+  lat: 17.39
+  lon: 78.49
+  electricitymaps_zone: IN-SO
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-1
+  display_name: Asia Pacific (Singapore)
+  city: Singapore
+  country: Singapore
+  continent: Asia
+  lat: 1.35
+  lon: 103.82
+  electricitymaps_zone: SG
+  watttime_region: null
+  ember_country: SGP
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-2
+  display_name: Asia Pacific (Sydney)
+  city: Sydney
+  country: Australia
+  continent: Oceania
+  lat: -33.87
+  lon: 151.21
+  electricitymaps_zone: AU-NSW
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-3
+  display_name: Asia Pacific (Jakarta)
+  city: Jakarta
+  country: Indonesia
+  continent: Asia
+  lat: -6.21
+  lon: 106.85
+  electricitymaps_zone: ID
+  watttime_region: null
+  ember_country: IDN
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-4
+  display_name: Asia Pacific (Melbourne)
+  city: Melbourne
+  country: Australia
+  continent: Oceania
+  lat: -37.81
+  lon: 144.96
+  electricitymaps_zone: AU-VIC
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-5
+  display_name: Asia Pacific (Malaysia)
+  city: Peninsular Malaysia
+  country: Malaysia
+  continent: Asia
+  lat: 3.14
+  lon: 101.69
+  electricitymaps_zone: MY-WM
+  watttime_region: null
+  ember_country: MYS
+  confidence: high
+  note: AWS publishes only the area (Malaysia); the marker is placed at Kuala Lumpur, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-6
+  display_name: Asia Pacific (New Zealand)
+  city: Auckland
+  country: New Zealand
+  continent: Oceania
+  lat: -36.85
+  lon: 174.76
+  electricitymaps_zone: NZ
+  watttime_region: null
+  ember_country: NZL
+  confidence: high
+  note: AWS publishes only the area (New Zealand); the marker is placed at Auckland, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ap-southeast-7
+  display_name: Asia Pacific (Thailand)
+  city: Bangkok
+  country: Thailand
+  continent: Asia
+  lat: 13.76
+  lon: 100.5
+  electricitymaps_zone: TH
+  watttime_region: null
+  ember_country: THA
+  confidence: high
+  note: AWS publishes only the area (Thailand); the marker is placed at Bangkok, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ca-central-1
+  display_name: Canada (Central)
+  city: Montréal, QC
+  country: Canada
+  continent: North America
+  lat: 45.5
+  lon: -73.57
+  electricitymaps_zone: CA-QC
+  watttime_region: null
+  ember_country: CAN
+  confidence: high
+  note: AWS publishes only the area (Canada (Central)); the marker is placed at Montréal, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: ca-west-1
+  display_name: Canada West (Calgary)
+  city: Calgary, AB
+  country: Canada
+  continent: North America
+  lat: 51.05
+  lon: -114.07
+  electricitymaps_zone: CA-AB
+  watttime_region: null
+  ember_country: CAN
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-central-1
+  display_name: Europe (Frankfurt)
+  city: Frankfurt
+  country: Germany
+  continent: Europe
+  lat: 50.11
+  lon: 8.68
+  electricitymaps_zone: DE
+  watttime_region: null
+  ember_country: DEU
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-central-2
+  display_name: Europe (Zurich)
+  city: Zurich
+  country: Switzerland
+  continent: Europe
+  lat: 47.37
+  lon: 8.54
+  electricitymaps_zone: CH
+  watttime_region: null
+  ember_country: CHE
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-north-1
+  display_name: Europe (Stockholm)
+  city: Stockholm
+  country: Sweden
+  continent: Europe
+  lat: 59.33
+  lon: 18.07
+  electricitymaps_zone: SE-SE3
+  watttime_region: null
+  ember_country: SWE
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-south-1
+  display_name: Europe (Milan)
+  city: Milan
+  country: Italy
+  continent: Europe
+  lat: 45.46
+  lon: 9.19
+  electricitymaps_zone: IT-NO
+  watttime_region: null
+  ember_country: ITA
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-south-2
+  display_name: Europe (Spain)
+  city: Aragón
+  country: Spain
+  continent: Europe
+  lat: 41.65
+  lon: -0.88
+  electricitymaps_zone: ES
+  watttime_region: null
+  ember_country: ESP
+  confidence: high
+  note: AWS publishes only the area (Spain); the marker is placed at Aragón, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-west-1
+  display_name: Europe (Ireland)
+  city: Dublin area
+  country: Ireland
+  continent: Europe
+  lat: 53.35
+  lon: -6.26
+  electricitymaps_zone: IE
+  watttime_region: null
+  ember_country: IRL
+  confidence: high
+  note: AWS publishes only the area (Ireland); the marker is placed at Dublin, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-west-2
+  display_name: Europe (London)
+  city: London
+  country: United Kingdom
+  continent: Europe
+  lat: 51.51
+  lon: -0.13
+  electricitymaps_zone: GB
+  watttime_region: null
+  ember_country: GBR
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: eu-west-3
+  display_name: Europe (Paris)
+  city: Paris
+  country: France
+  continent: Europe
+  lat: 48.86
+  lon: 2.35
+  electricitymaps_zone: FR
+  watttime_region: null
+  ember_country: FRA
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: il-central-1
+  display_name: Israel (Tel Aviv)
+  city: Tel Aviv
+  country: Israel
+  continent: Asia
+  lat: 32.09
+  lon: 34.78
+  electricitymaps_zone: IL
+  watttime_region: null
+  ember_country: ISR
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: me-central-1
+  display_name: Middle East (UAE)
+  city: United Arab Emirates
+  country: United Arab Emirates
+  continent: Asia
+  lat: 24.45
+  lon: 54.38
+  electricitymaps_zone: AE
+  watttime_region: null
+  ember_country: ARE
+  confidence: high
+  note: AWS publishes only the area (UAE); the marker is placed at Abu Dhabi, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: me-south-1
+  display_name: Middle East (Bahrain)
+  city: Bahrain
+  country: Bahrain
+  continent: Asia
+  lat: 26.07
+  lon: 50.56
+  electricitymaps_zone: BH
+  watttime_region: null
+  ember_country: BHR
+  confidence: high
+  note: AWS publishes the country only; the marker is at the country's center.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: mx-central-1
+  display_name: Mexico (Central)
+  city: Querétaro
+  country: Mexico
+  continent: North America
+  lat: 20.59
+  lon: -100.39
+  electricitymaps_zone: MX
+  watttime_region: null
+  ember_country: MEX
+  confidence: high
+  note: AWS publishes only the area (Mexico (Central)); the marker is placed at Querétaro, which is commonly reported but not confirmed by AWS. Only a national grid zone is used.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: sa-east-1
+  display_name: South America (Sao Paulo)
+  city: São Paulo
+  country: Brazil
+  continent: South America
+  lat: -23.55
+  lon: -46.63
+  electricitymaps_zone: BR-CS
+  watttime_region: null
+  ember_country: BRA
+  confidence: high
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: us-east-1
+  display_name: US East (N. Virginia)
+  city: Northern Virginia
+  country: United States
+  continent: North America
+  lat: 39.04
+  lon: -77.49
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: SRVC
+  confidence: high
+  note: AWS publishes only the area (N. Virginia); the marker is placed at Ashburn, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: us-east-2
+  display_name: US East (Ohio)
+  city: Central Ohio
+  country: United States
+  continent: North America
+  lat: 40.0
+  lon: -83.1
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: RFCW
+  confidence: high
+  note: AWS publishes only the area (Ohio); the marker is placed at the Columbus area, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: us-west-1
+  display_name: US West (N. California)
+  city: Northern California
+  country: United States
+  continent: North America
+  lat: 37.35
+  lon: -121.95
+  electricitymaps_zone: US-CAL-CISO
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: CAMX
+  confidence: high
+  note: AWS publishes only the area (N. California); the marker is placed at the San Francisco Bay Area, which is commonly reported but not confirmed by AWS.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: aws
+  region: us-west-2
+  display_name: US West (Oregon)
+  city: Eastern Oregon
+  country: United States
+  continent: North America
+  lat: 45.84
+  lon: -119.7
+  electricitymaps_zone: US-NW-BPAT
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: NWPP
+  confidence: low
+  note: AWS publishes only the area (Oregon); the marker is placed at Boardman, which is commonly reported but not confirmed by AWS. The balancing authority (BPA vs. PacifiCorp West) is not verified.
+  sources:
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json
+
+- provider: gcp
+  region: africa-south1
+  display_name: Johannesburg
+  city: Johannesburg
+  country: South Africa
+  continent: Africa
+  lat: -26.2
+  lon: 28.05
+  electricitymaps_zone: ZA
+  watttime_region: null
+  ember_country: ZAF
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-east1
+  display_name: Taiwan
+  city: Changhua County
+  country: Taiwan
+  continent: Asia
+  lat: 24.05
+  lon: 120.52
+  electricitymaps_zone: TW
+  watttime_region: null
+  ember_country: TWN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-east2
+  display_name: Hong Kong
+  city: Hong Kong
+  country: Hong Kong
+  continent: Asia
+  lat: 22.32
+  lon: 114.17
+  electricitymaps_zone: HK
+  watttime_region: null
+  ember_country: HKG
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-northeast1
+  display_name: Tokyo
+  city: Tokyo
+  country: Japan
+  continent: Asia
+  lat: 35.68
+  lon: 139.69
+  electricitymaps_zone: JP-TK
+  watttime_region: null
+  ember_country: JPN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-northeast2
+  display_name: Osaka
+  city: Osaka
+  country: Japan
+  continent: Asia
+  lat: 34.69
+  lon: 135.5
+  electricitymaps_zone: JP-KN
+  watttime_region: null
+  ember_country: JPN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-northeast3
+  display_name: Seoul
+  city: Seoul
+  country: South Korea
+  continent: Asia
+  lat: 37.57
+  lon: 126.98
+  electricitymaps_zone: KR
+  watttime_region: null
+  ember_country: KOR
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-south1
+  display_name: Mumbai
+  city: Mumbai
+  country: India
+  continent: Asia
+  lat: 19.08
+  lon: 72.88
+  electricitymaps_zone: IN-WE
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-south2
+  display_name: Delhi
+  city: Delhi
+  country: India
+  continent: Asia
+  lat: 28.61
+  lon: 77.21
+  electricitymaps_zone: IN-NO
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-southeast1
+  display_name: Singapore
+  city: Jurong West
+  country: Singapore
+  continent: Asia
+  lat: 1.34
+  lon: 103.71
+  electricitymaps_zone: SG
+  watttime_region: null
+  ember_country: SGP
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-southeast2
+  display_name: Jakarta
+  city: Jakarta
+  country: Indonesia
+  continent: Asia
+  lat: -6.21
+  lon: 106.85
+  electricitymaps_zone: ID
+  watttime_region: null
+  ember_country: IDN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: asia-southeast3
+  display_name: Bangkok
+  city: Bangkok
+  country: Thailand
+  continent: Asia
+  lat: 13.76
+  lon: 100.5
+  electricitymaps_zone: TH
+  watttime_region: null
+  ember_country: THA
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+  - https://cloud.google.com/blog/products/infrastructure/google-cloud-launches-new-region-in-bangkok-thailand
+
+- provider: gcp
+  region: australia-southeast1
+  display_name: Sydney
+  city: Sydney
+  country: Australia
+  continent: Oceania
+  lat: -33.87
+  lon: 151.21
+  electricitymaps_zone: AU-NSW
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: australia-southeast2
+  display_name: Melbourne
+  city: Melbourne
+  country: Australia
+  continent: Oceania
+  lat: -37.81
+  lon: 144.96
+  electricitymaps_zone: AU-VIC
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-central2
+  display_name: Warsaw
+  city: Warsaw
+  country: Poland
+  continent: Europe
+  lat: 52.23
+  lon: 21.01
+  electricitymaps_zone: PL
+  watttime_region: null
+  ember_country: POL
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-north1
+  display_name: Finland
+  city: Hamina
+  country: Finland
+  continent: Europe
+  lat: 60.57
+  lon: 27.2
+  electricitymaps_zone: FI
+  watttime_region: null
+  ember_country: FIN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-north2
+  display_name: Stockholm
+  city: Stockholm
+  country: Sweden
+  continent: Europe
+  lat: 59.33
+  lon: 18.07
+  electricitymaps_zone: SE-SE3
+  watttime_region: null
+  ember_country: SWE
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-southwest1
+  display_name: Madrid
+  city: Madrid
+  country: Spain
+  continent: Europe
+  lat: 40.42
+  lon: -3.7
+  electricitymaps_zone: ES
+  watttime_region: null
+  ember_country: ESP
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west1
+  display_name: Belgium
+  city: St. Ghislain
+  country: Belgium
+  continent: Europe
+  lat: 50.47
+  lon: 3.82
+  electricitymaps_zone: BE
+  watttime_region: null
+  ember_country: BEL
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west10
+  display_name: Berlin
+  city: Berlin
+  country: Germany
+  continent: Europe
+  lat: 52.52
+  lon: 13.4
+  electricitymaps_zone: DE
+  watttime_region: null
+  ember_country: DEU
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west12
+  display_name: Turin
+  city: Turin
+  country: Italy
+  continent: Europe
+  lat: 45.07
+  lon: 7.69
+  electricitymaps_zone: IT-NO
+  watttime_region: null
+  ember_country: ITA
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west2
+  display_name: London
+  city: London
+  country: United Kingdom
+  continent: Europe
+  lat: 51.51
+  lon: -0.13
+  electricitymaps_zone: GB
+  watttime_region: null
+  ember_country: GBR
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west3
+  display_name: Frankfurt
+  city: Frankfurt
+  country: Germany
+  continent: Europe
+  lat: 50.11
+  lon: 8.68
+  electricitymaps_zone: DE
+  watttime_region: null
+  ember_country: DEU
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west4
+  display_name: Eemshaven
+  city: Eemshaven
+  country: Netherlands
+  continent: Europe
+  lat: 53.44
+  lon: 6.83
+  electricitymaps_zone: NL
+  watttime_region: null
+  ember_country: NLD
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west6
+  display_name: Zürich
+  city: Zurich
+  country: Switzerland
+  continent: Europe
+  lat: 47.37
+  lon: 8.54
+  electricitymaps_zone: CH
+  watttime_region: null
+  ember_country: CHE
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west8
+  display_name: Milan
+  city: Milan
+  country: Italy
+  continent: Europe
+  lat: 45.46
+  lon: 9.19
+  electricitymaps_zone: IT-NO
+  watttime_region: null
+  ember_country: ITA
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: europe-west9
+  display_name: Paris
+  city: Paris
+  country: France
+  continent: Europe
+  lat: 48.86
+  lon: 2.35
+  electricitymaps_zone: FR
+  watttime_region: null
+  ember_country: FRA
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: me-central1
+  display_name: Doha
+  city: Doha
+  country: Qatar
+  continent: Asia
+  lat: 25.29
+  lon: 51.53
+  electricitymaps_zone: QA
+  watttime_region: null
+  ember_country: QAT
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: me-central2
+  display_name: Dammam
+  city: Dammam
+  country: Saudi Arabia
+  continent: Asia
+  lat: 26.43
+  lon: 50.1
+  electricitymaps_zone: SA
+  watttime_region: null
+  ember_country: SAU
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: me-west1
+  display_name: Tel Aviv
+  city: Tel Aviv
+  country: Israel
+  continent: Asia
+  lat: 32.09
+  lon: 34.78
+  electricitymaps_zone: IL
+  watttime_region: null
+  ember_country: ISR
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: northamerica-northeast1
+  display_name: Montréal
+  city: Montréal, QC
+  country: Canada
+  continent: North America
+  lat: 45.5
+  lon: -73.57
+  electricitymaps_zone: CA-QC
+  watttime_region: null
+  ember_country: CAN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: northamerica-northeast2
+  display_name: Toronto
+  city: Toronto, ON
+  country: Canada
+  continent: North America
+  lat: 43.65
+  lon: -79.38
+  electricitymaps_zone: CA-ON
+  watttime_region: null
+  ember_country: CAN
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: northamerica-south1
+  display_name: Mexico
+  city: Querétaro
+  country: Mexico
+  continent: North America
+  lat: 20.59
+  lon: -100.39
+  electricitymaps_zone: MX
+  watttime_region: null
+  ember_country: MEX
+  confidence: high
+  note: Only a national grid zone is used.
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: southamerica-east1
+  display_name: São Paulo
+  city: Osasco (São Paulo)
+  country: Brazil
+  continent: South America
+  lat: -23.53
+  lon: -46.79
+  electricitymaps_zone: BR-CS
+  watttime_region: null
+  ember_country: BRA
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: southamerica-west1
+  display_name: Santiago
+  city: Santiago
+  country: Chile
+  continent: South America
+  lat: -33.45
+  lon: -70.67
+  electricitymaps_zone: CL-SEN
+  watttime_region: null
+  ember_country: CHL
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-central1
+  display_name: Iowa
+  city: Council Bluffs, IA
+  country: United States
+  continent: North America
+  lat: 41.26
+  lon: -95.86
+  electricitymaps_zone: US-MIDW-MISO
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: MROW
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-east1
+  display_name: South Carolina
+  city: Moncks Corner, SC
+  country: United States
+  continent: North America
+  lat: 33.2
+  lon: -80.01
+  electricitymaps_zone: US-CAR-SC
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: SRVC
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-east4
+  display_name: Northern Virginia
+  city: Ashburn, VA
+  country: United States
+  continent: North America
+  lat: 39.04
+  lon: -77.49
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: SRVC
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-east5
+  display_name: Columbus
+  city: Columbus, OH
+  country: United States
+  continent: North America
+  lat: 39.96
+  lon: -83.0
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: RFCW
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-south1
+  display_name: Dallas
+  city: Dallas, TX
+  country: United States
+  continent: North America
+  lat: 32.78
+  lon: -96.8
+  electricitymaps_zone: US-TEX-ERCO
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: ERCT
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-west1
+  display_name: Oregon
+  city: The Dalles, OR
+  country: United States
+  continent: North America
+  lat: 45.59
+  lon: -121.18
+  electricitymaps_zone: US-NW-BPAT
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: NWPP
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-west2
+  display_name: Los Angeles
+  city: Los Angeles, CA
+  country: United States
+  continent: North America
+  lat: 34.05
+  lon: -118.24
+  electricitymaps_zone: US-CAL-LDWP
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: CAMX
+  confidence: low
+  note: The site could be in LADWP or CAISO territory; not verified.
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-west3
+  display_name: Salt Lake City
+  city: Salt Lake City, UT
+  country: United States
+  continent: North America
+  lat: 40.76
+  lon: -111.89
+  electricitymaps_zone: US-NW-PACE
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: NWPP
+  confidence: high
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: gcp
+  region: us-west4
+  display_name: Las Vegas
+  city: Las Vegas, NV
+  country: United States
+  continent: North America
+  lat: 36.17
+  lon: -115.14
+  electricitymaps_zone: US-NW-NEVP
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: null
+  confidence: low
+  note: eGRID subregion for southern Nevada not confirmed (AZNM or NWPP).
+  sources:
+  - https://cloud.google.com/compute/docs/regions-zones
+  - https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv
+
+- provider: azure
+  region: australiacentral
+  display_name: Australia Central
+  city: Canberra
+  country: Australia
+  continent: Oceania
+  lat: -35.28
+  lon: 149.13
+  electricitymaps_zone: AU-NSW
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  note: The ACT is part of the NSW region of Australia's grid.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: australiacentral2
+  display_name: Australia Central 2
+  city: Canberra
+  country: Australia
+  continent: Oceania
+  lat: -35.28
+  lon: 149.13
+  electricitymaps_zone: AU-NSW
+  watttime_region: null
+  ember_country: AUS
+  restricted: true
+  confidence: high
+  note: The ACT is part of the NSW region of Australia's grid.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: australiaeast
+  display_name: Australia East
+  city: New South Wales
+  country: Australia
+  continent: Oceania
+  lat: -33.87
+  lon: 151.21
+  electricitymaps_zone: AU-NSW
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  note: Microsoft publishes only the area (New South Wales); the marker is placed at Sydney, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: australiasoutheast
+  display_name: Australia Southeast
+  city: Victoria
+  country: Australia
+  continent: Oceania
+  lat: -37.81
+  lon: 144.96
+  electricitymaps_zone: AU-VIC
+  watttime_region: null
+  ember_country: AUS
+  confidence: high
+  note: Microsoft publishes only the area (Victoria); the marker is placed at Melbourne, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: austriaeast
+  display_name: Austria East
+  city: Vienna
+  country: Austria
+  continent: Europe
+  lat: 48.21
+  lon: 16.37
+  electricitymaps_zone: AT
+  watttime_region: null
+  ember_country: AUT
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: belgiumcentral
+  display_name: Belgium Central
+  city: Brussels
+  country: Belgium
+  continent: Europe
+  lat: 50.85
+  lon: 4.35
+  electricitymaps_zone: BE
+  watttime_region: null
+  ember_country: BEL
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: brazilsouth
+  display_name: Brazil South
+  city: São Paulo State
+  country: Brazil
+  continent: South America
+  lat: -23.0
+  lon: -47.1
+  electricitymaps_zone: BR-CS
+  watttime_region: null
+  ember_country: BRA
+  confidence: high
+  note: Microsoft publishes only the area (Sao Paulo State); the marker is placed at the Campinas area, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: brazilsoutheast
+  display_name: Brazil Southeast
+  city: Rio de Janeiro
+  country: Brazil
+  continent: South America
+  lat: -22.91
+  lon: -43.17
+  electricitymaps_zone: BR-CS
+  watttime_region: null
+  ember_country: BRA
+  restricted: true
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: canadacentral
+  display_name: Canada Central
+  city: Toronto
+  country: Canada
+  continent: North America
+  lat: 43.65
+  lon: -79.38
+  electricitymaps_zone: CA-ON
+  watttime_region: null
+  ember_country: CAN
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: canadaeast
+  display_name: Canada East
+  city: Québec
+  country: Canada
+  continent: North America
+  lat: 46.81
+  lon: -71.21
+  electricitymaps_zone: CA-QC
+  watttime_region: null
+  ember_country: CAN
+  confidence: high
+  note: Microsoft publishes only the area (Quebec); the marker is placed at Québec City, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: centralindia
+  display_name: Central India
+  city: Pune
+  country: India
+  continent: Asia
+  lat: 18.52
+  lon: 73.86
+  electricitymaps_zone: IN-WE
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: centralus
+  display_name: Central US
+  city: Iowa
+  country: United States
+  continent: North America
+  lat: 41.59
+  lon: -93.62
+  electricitymaps_zone: US-MIDW-MISO
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: MROW
+  confidence: high
+  note: Microsoft publishes only the area (Iowa); the marker is placed at the Des Moines area, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: chilecentral
+  display_name: Chile Central
+  city: Santiago
+  country: Chile
+  continent: South America
+  lat: -33.45
+  lon: -70.67
+  electricitymaps_zone: CL-SEN
+  watttime_region: null
+  ember_country: CHL
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: denmarkeast
+  display_name: Denmark East
+  city: Copenhagen
+  country: Denmark
+  continent: Europe
+  lat: 55.68
+  lon: 12.57
+  electricitymaps_zone: DK-DK2
+  watttime_region: null
+  ember_country: DNK
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: eastasia
+  display_name: East Asia
+  city: Hong Kong
+  country: Hong Kong
+  continent: Asia
+  lat: 22.32
+  lon: 114.17
+  electricitymaps_zone: HK
+  watttime_region: null
+  ember_country: HKG
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: eastus
+  display_name: East US
+  city: Virginia
+  country: United States
+  continent: North America
+  lat: 36.67
+  lon: -78.39
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: SRVC
+  confidence: high
+  note: Microsoft publishes only the area (Virginia); the marker is placed at Boydton, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: eastus2
+  display_name: East US 2
+  city: Virginia
+  country: United States
+  continent: North America
+  lat: 36.67
+  lon: -78.39
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: SRVC
+  confidence: high
+  note: Microsoft publishes only the area (Virginia); the marker is placed at Boydton, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: francecentral
+  display_name: France Central
+  city: Paris
+  country: France
+  continent: Europe
+  lat: 48.86
+  lon: 2.35
+  electricitymaps_zone: FR
+  watttime_region: null
+  ember_country: FRA
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: francesouth
+  display_name: France South
+  city: Marseille
+  country: France
+  continent: Europe
+  lat: 43.3
+  lon: 5.37
+  electricitymaps_zone: FR
+  watttime_region: null
+  ember_country: FRA
+  restricted: true
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: germanynorth
+  display_name: Germany North
+  city: Berlin
+  country: Germany
+  continent: Europe
+  lat: 52.52
+  lon: 13.4
+  electricitymaps_zone: DE
+  watttime_region: null
+  ember_country: DEU
+  restricted: true
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: germanywestcentral
+  display_name: Germany West Central
+  city: Frankfurt
+  country: Germany
+  continent: Europe
+  lat: 50.11
+  lon: 8.68
+  electricitymaps_zone: DE
+  watttime_region: null
+  ember_country: DEU
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: indiasouthcentral
+  display_name: India South Central
+  city: Hyderabad
+  country: India
+  continent: Asia
+  lat: 17.39
+  lon: 78.49
+  electricitymaps_zone: IN-SO
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: indonesiacentral
+  display_name: Indonesia Central
+  city: Jakarta
+  country: Indonesia
+  continent: Asia
+  lat: -6.21
+  lon: 106.85
+  electricitymaps_zone: ID
+  watttime_region: null
+  ember_country: IDN
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: israelcentral
+  display_name: Israel Central
+  city: Israel
+  country: Israel
+  continent: Asia
+  lat: 32.09
+  lon: 34.78
+  electricitymaps_zone: IL
+  watttime_region: null
+  ember_country: ISR
+  confidence: high
+  note: Microsoft publishes the country only; the marker is at Tel Aviv.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: italynorth
+  display_name: Italy North
+  city: Milan
+  country: Italy
+  continent: Europe
+  lat: 45.46
+  lon: 9.19
+  electricitymaps_zone: IT-NO
+  watttime_region: null
+  ember_country: ITA
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: japaneast
+  display_name: Japan East
+  city: Tokyo, Saitama
+  country: Japan
+  continent: Asia
+  lat: 35.68
+  lon: 139.69
+  electricitymaps_zone: JP-TK
+  watttime_region: null
+  ember_country: JPN
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: japanwest
+  display_name: Japan West
+  city: Osaka
+  country: Japan
+  continent: Asia
+  lat: 34.69
+  lon: 135.5
+  electricitymaps_zone: JP-KN
+  watttime_region: null
+  ember_country: JPN
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: koreacentral
+  display_name: Korea Central
+  city: Seoul
+  country: South Korea
+  continent: Asia
+  lat: 37.57
+  lon: 126.98
+  electricitymaps_zone: KR
+  watttime_region: null
+  ember_country: KOR
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: koreasouth
+  display_name: Korea South
+  city: Busan
+  country: South Korea
+  continent: Asia
+  lat: 35.18
+  lon: 129.08
+  electricitymaps_zone: KR
+  watttime_region: null
+  ember_country: KOR
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: malaysiawest
+  display_name: Malaysia West
+  city: Kuala Lumpur
+  country: Malaysia
+  continent: Asia
+  lat: 3.14
+  lon: 101.69
+  electricitymaps_zone: MY-WM
+  watttime_region: null
+  ember_country: MYS
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: mexicocentral
+  display_name: Mexico Central
+  city: Querétaro State
+  country: Mexico
+  continent: North America
+  lat: 20.59
+  lon: -100.39
+  electricitymaps_zone: MX
+  watttime_region: null
+  ember_country: MEX
+  confidence: high
+  note: Only a national grid zone is used.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: newzealandnorth
+  display_name: New Zealand North
+  city: Auckland
+  country: New Zealand
+  continent: Oceania
+  lat: -36.85
+  lon: 174.76
+  electricitymaps_zone: NZ
+  watttime_region: null
+  ember_country: NZL
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: northcentralus
+  display_name: North Central US
+  city: Illinois
+  country: United States
+  continent: North America
+  lat: 41.88
+  lon: -87.63
+  electricitymaps_zone: US-MIDA-PJM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: RFCW
+  confidence: low
+  note: Microsoft publishes only the area (Illinois); the marker is placed at the Chicago area, which is commonly reported but not confirmed by Microsoft. Northern Illinois (ComEd) is in PJM; the rest of the state is mostly MISO.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: northeurope
+  display_name: North Europe
+  city: Ireland
+  country: Ireland
+  continent: Europe
+  lat: 53.35
+  lon: -6.26
+  electricitymaps_zone: IE
+  watttime_region: null
+  ember_country: IRL
+  confidence: high
+  note: Microsoft publishes only the area (Ireland); the marker is placed at Dublin, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: norwayeast
+  display_name: Norway East
+  city: Norway
+  country: Norway
+  continent: Europe
+  lat: 59.91
+  lon: 10.75
+  electricitymaps_zone: NO-NO1
+  watttime_region: null
+  ember_country: NOR
+  confidence: low
+  note: Microsoft publishes only the area (Norway); the marker is placed at Oslo, which is commonly reported but not confirmed by Microsoft. Norway has five bidding zones, so the zone depends on the site.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: norwaywest
+  display_name: Norway West
+  city: Norway
+  country: Norway
+  continent: Europe
+  lat: 58.97
+  lon: 5.73
+  electricitymaps_zone: NO-NO2
+  watttime_region: null
+  ember_country: NOR
+  restricted: true
+  confidence: low
+  note: Microsoft publishes only the area (Norway); the marker is placed at Stavanger, which is commonly reported but not confirmed by Microsoft. Norway has five bidding zones, so the zone depends on the site.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: polandcentral
+  display_name: Poland Central
+  city: Warsaw
+  country: Poland
+  continent: Europe
+  lat: 52.23
+  lon: 21.01
+  electricitymaps_zone: PL
+  watttime_region: null
+  ember_country: POL
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: qatarcentral
+  display_name: Qatar Central
+  city: Doha
+  country: Qatar
+  continent: Asia
+  lat: 25.29
+  lon: 51.53
+  electricitymaps_zone: QA
+  watttime_region: null
+  ember_country: QAT
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: southafricanorth
+  display_name: South Africa North
+  city: Johannesburg
+  country: South Africa
+  continent: Africa
+  lat: -26.2
+  lon: 28.05
+  electricitymaps_zone: ZA
+  watttime_region: null
+  ember_country: ZAF
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: southafricawest
+  display_name: South Africa West
+  city: Cape Town
+  country: South Africa
+  continent: Africa
+  lat: -33.92
+  lon: 18.42
+  electricitymaps_zone: ZA
+  watttime_region: null
+  ember_country: ZAF
+  restricted: true
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: southcentralus
+  display_name: South Central US
+  city: Texas
+  country: United States
+  continent: North America
+  lat: 29.42
+  lon: -98.49
+  electricitymaps_zone: US-TEX-ERCO
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: ERCT
+  confidence: high
+  note: Microsoft publishes only the area (Texas); the marker is placed at San Antonio, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: southeastasia
+  display_name: Southeast Asia
+  city: Singapore
+  country: Singapore
+  continent: Asia
+  lat: 1.35
+  lon: 103.82
+  electricitymaps_zone: SG
+  watttime_region: null
+  ember_country: SGP
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: southindia
+  display_name: South India
+  city: Chennai
+  country: India
+  continent: Asia
+  lat: 13.08
+  lon: 80.27
+  electricitymaps_zone: IN-SO
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: spaincentral
+  display_name: Spain Central
+  city: Madrid
+  country: Spain
+  continent: Europe
+  lat: 40.42
+  lon: -3.7
+  electricitymaps_zone: ES
+  watttime_region: null
+  ember_country: ESP
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: swedencentral
+  display_name: Sweden Central
+  city: Gävle
+  country: Sweden
+  continent: Europe
+  lat: 60.67
+  lon: 17.14
+  electricitymaps_zone: SE-SE3
+  watttime_region: null
+  ember_country: SWE
+  confidence: high
+  note: Gävle is near the SE2/SE3 bidding-zone border; Electricity Maps' SE2 zone lies entirely north of 60.77°N, so Gävle (60.67°N) is in SE3.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: switzerlandnorth
+  display_name: Switzerland North
+  city: Zurich
+  country: Switzerland
+  continent: Europe
+  lat: 47.37
+  lon: 8.54
+  electricitymaps_zone: CH
+  watttime_region: null
+  ember_country: CHE
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: switzerlandwest
+  display_name: Switzerland West
+  city: Geneva
+  country: Switzerland
+  continent: Europe
+  lat: 46.2
+  lon: 6.14
+  electricitymaps_zone: CH
+  watttime_region: null
+  ember_country: CHE
+  restricted: true
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: uaecentral
+  display_name: UAE Central
+  city: Abu Dhabi
+  country: United Arab Emirates
+  continent: Asia
+  lat: 24.45
+  lon: 54.38
+  electricitymaps_zone: AE
+  watttime_region: null
+  ember_country: ARE
+  restricted: true
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: uaenorth
+  display_name: UAE North
+  city: Dubai
+  country: United Arab Emirates
+  continent: Asia
+  lat: 25.2
+  lon: 55.27
+  electricitymaps_zone: AE
+  watttime_region: null
+  ember_country: ARE
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: uksouth
+  display_name: UK South
+  city: London
+  country: United Kingdom
+  continent: Europe
+  lat: 51.51
+  lon: -0.13
+  electricitymaps_zone: GB
+  watttime_region: null
+  ember_country: GBR
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: ukwest
+  display_name: UK West
+  city: Cardiff
+  country: United Kingdom
+  continent: Europe
+  lat: 51.48
+  lon: -3.18
+  electricitymaps_zone: GB
+  watttime_region: null
+  ember_country: GBR
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: westcentralus
+  display_name: West Central US
+  city: Wyoming
+  country: United States
+  continent: North America
+  lat: 41.14
+  lon: -104.82
+  electricitymaps_zone: US-NW-WACM
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: RMPA
+  confidence: low
+  note: Microsoft publishes only the area (Wyoming); the marker is placed at Cheyenne, which is commonly reported but not confirmed by Microsoft. Balancing authority and eGRID subregion not verified.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: westeurope
+  display_name: West Europe
+  city: Netherlands
+  country: Netherlands
+  continent: Europe
+  lat: 52.37
+  lon: 4.9
+  electricitymaps_zone: NL
+  watttime_region: null
+  ember_country: NLD
+  confidence: high
+  note: Microsoft publishes only the area (Netherlands); the marker is placed at the Amsterdam area, which is commonly reported but not confirmed by Microsoft.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: westindia
+  display_name: West India
+  city: Mumbai
+  country: India
+  continent: Asia
+  lat: 19.08
+  lon: 72.88
+  electricitymaps_zone: IN-WE
+  watttime_region: null
+  ember_country: IND
+  confidence: high
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: westus
+  display_name: West US
+  city: California
+  country: United States
+  continent: North America
+  lat: 37.35
+  lon: -121.95
+  electricitymaps_zone: US-CAL-CISO
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: CAMX
+  confidence: low
+  note: Microsoft publishes only the area (California); the marker is placed at the San Francisco Bay Area, which is commonly reported but not confirmed by Microsoft. Most of California is CAISO, but not all of it.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: westus2
+  display_name: West US 2
+  city: Washington
+  country: United States
+  continent: North America
+  lat: 47.23
+  lon: -119.85
+  electricitymaps_zone: US-NW-GCPD
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: NWPP
+  confidence: low
+  note: Microsoft publishes only the area (Washington); the marker is placed at Quincy, which is commonly reported but not confirmed by Microsoft. Several utilities serve central Washington; zone not verified.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md
+
+- provider: azure
+  region: westus3
+  display_name: West US 3
+  city: Phoenix
+  country: United States
+  continent: North America
+  lat: 33.45
+  lon: -112.07
+  electricitymaps_zone: US-SW-AZPS
+  watttime_region: null
+  ember_country: USA
+  egrid_subregion: AZNM
+  confidence: low
+  note: Phoenix is split between APS (AZPS) and SRP territory; zone not verified.
+  sources:
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md

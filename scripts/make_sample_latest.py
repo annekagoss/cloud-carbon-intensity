@@ -327,7 +327,7 @@ def build_sample(now: datetime) -> dict:
 
 
 def _parse_now(value: str) -> datetime:
-    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    dt = datetime.fromisoformat(value)
     if dt.tzinfo is None:
         raise argparse.ArgumentTypeError(
             "--now must include a timezone, e.g. 2026-10-09T12:00:00Z"
