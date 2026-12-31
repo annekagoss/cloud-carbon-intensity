@@ -1,6 +1,41 @@
 # Data sources
 
-## Carbon intensity (in use now)
+## Live generation data (in use now)
+
+Terms and data checked on 31 December 2026. All free, and none needs an API key.
+How they become a carbon intensity is in [METHODOLOGY.md](METHODOLOGY.md).
+
+| Source | Regions | Usual delay | License / terms |
+|---|---|---|---|
+| [Energy-Charts](https://api.energy-charts.info/) (Fraunhofer ISE) | 36 in 14 European countries | 2 to 5 hours | CC BY 4.0 |
+| [Carbon Intensity API](https://carbonintensity.org.uk/) (NESO) | 4 in Great Britain | under 1 hour | CC BY 4.0 |
+| [EIA-930](https://www.eia.gov/electricity/gridmonitor/), bulk files | 22 in the US | 1 to 2 days | [Public domain](https://www.eia.gov/about/copyrights_reuse.php) |
+| [AEMO NEMWEB](https://nemweb.com.au/Reports/Current/) | 8 in Australia | about 1 hour | [General permission](https://aemo.com.au/privacy-and-legal-notices/copyright-permissions) for any purpose, with attribution |
+| [ONS](https://registry.opendata.aws/ons-opendata-portal/) | 4 in Brazil | 1 to 2 days | CC BY 4.0 |
+| [Hydro-Québec](https://www.hydroquebec.com/documents-data/open-data/electricity-generation-quebec/) | 3 in Québec | about 2 hours | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): **non-commercial only** |
+| [IESO](https://www.ieso.ca/power-data) | 2 in Ontario | 1 to 2 hours | [Terms of Use](https://www.ieso.ca/Terms-of-Use): may be reproduced with its copyright notice |
+| [Taipower](https://data.gov.tw/en/datasets/8931) | 2 in Taiwan | 10 minutes | Open Government Data License 1.0 |
+
+If the page ever becomes commercial, remove Hydro-Québec from `rcci/live/__init__.py`
+and ask the IESO for permission.
+
+### Looked at and not used
+
+| Source | Why not |
+|---|---|
+| [Electricity Maps](https://help.electricitymaps.com/en/articles/11750446-terms-of-service) | Numbers are paid, and its terms forbid publishing its data without consent. That includes its free high/moderate/low signal, so the "than usual" badge is worked out here instead. |
+| [TEPCO](https://www.tepco.co.jp/legal/index-j.html) (Tokyo) | Republishing needs written consent. |
+| [Transpower](https://transpower.co.nz/terms-and-conditions) (New Zealand) | Republishing needs written consent. |
+| [Eskom](https://www.eskom.co.za/dataportal/disclaimer/) (South Africa) | Data "may not be exploited". |
+| [Open Electricity](https://platform.openelectricity.org.au/license) (Australia) | Non-commercial. AEMO's own data has better terms. |
+| ENTSO-E (Europe) | Free, but needs an account. Could back up Energy-Charts. |
+| AESO (Alberta), KPX (South Korea), Coordinador (Chile), Noga (Israel) | Need an account or key. Data by fuel and terms weren't confirmed. |
+
+No free live source by fuel was found for India, Singapore, Hong Kong, Indonesia,
+Malaysia, Thailand, Mexico, Osaka or the Gulf states. That was a web search, not
+an exhaustive check.
+
+## Annual carbon intensity (in use now)
 
 Terms and files checked on 31 December 2026.
 
@@ -11,8 +46,9 @@ Terms and files checked on 31 December 2026.
 
 - `scripts/update_annual_factors.py` downloads both and keeps only the zone,
   year and value columns in `data/annual/ember.csv` and `data/annual/egrid.csv`,
-  in the publisher's unit. `data/annual/ember.csv` is therefore CC BY 4.0
-  material adapted from Ember.
+  in the publisher's unit. It also writes `data/annual/ember_fuels.csv`, Ember's
+  emission intensity by country and fuel, for the live values. Both Ember files
+  are therefore CC BY 4.0 material adapted from Ember.
 - Ember updates its file about twice a month. The older file at
   `storage.googleapis.com/emb-prod-bkt-publicdata` is retired.
 - As of the check date EPA says "no further information is available
@@ -23,8 +59,7 @@ How the two differ is explained in [METHODOLOGY.md](METHODOLOGY.md).
 
 ### Not integrated
 
-Electricity Maps (live, average) and WattTime (marginal). Their terms haven't
-been checked.
+WattTime (marginal). Its terms haven't been checked.
 
 The page credits every source listed in `latest.json` in its footer, using
 each source's `attribution` text. See [LATEST_JSON.md](LATEST_JSON.md).

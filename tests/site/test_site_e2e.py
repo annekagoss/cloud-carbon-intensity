@@ -414,6 +414,39 @@ def test_live_pill_for_real_fresh_data(open_page):
     expect(page.locator(".notice")).to_have_count(0)
 
 
+def test_live_details_badge_and_live_only_filter(open_page):
+    data = copy.deepcopy(SAMPLE)
+    live = next(r for r in data["regions"] if r["id"] == "aws:eu-north-1")
+    live["annual"] = {"value": 36.2, "source": "sample-static", "period": "2025"}
+    live["intensity"].update(
+        value=20,
+        usual=40,
+        compared_with_usual="cleaner",
+        mix={"hydro": 60.2, "nuclear": 39.3, "gas": 0.5},
+    )
+    page = open_page(data)
+    row = page.locator('.rank-row[data-id="aws:eu-north-1"]')
+    expect(row.locator(".badge").first).to_have_text("↓ Cleaner than usual")
+    row.locator(".rank-button").click()
+    expect(row.locator(".mix-list li")).to_have_text(
+        ["Hydro60%", "Nuclear39%", "Gas<1%"]
+    )
+    expect(row.locator(".details-list")).to_contain_text("50% below its 7-day average")
+    expect(row.locator(".details-list")).to_contain_text("36 gCO₂eq/kWh (2025)")
+
+    page.locator("#live-filter .chip").click()
+    n = sum(
+        1
+        for r in data["regions"]
+        if r["intensity"] and r["intensity"]["signal_type"] == "average"
+    )
+    expect(page.locator(".mk:not([hidden]) .mk-dot")).to_have_count(n)
+    expect(page.locator("#rank-list .is-fallback")).to_have_count(0)
+    assert "live=1" in page.url
+    page.locator("#reset").click()
+    expect(page.locator("#count")).to_contain_text(f"Showing {len(data['regions'])} of")
+
+
 @pytest.mark.parametrize(
     "status,body,message",
     [

@@ -1,7 +1,7 @@
 // Filtering and ranking. Pure functions, unit tested in Node.
 
 import { PROVIDERS } from "./config.js";
-import { isRanked } from "./data.js";
+import { hasLiveData, isRanked } from "./data.js";
 
 const PROVIDER_ORDER = new Map(PROVIDERS.map((p, i) => [p.id, i]));
 
@@ -21,13 +21,17 @@ export function continents(regions) {
 }
 
 /**
- * @param filters {{providers: string[], continent: string}} — `providers` is
- *   the selected set; `continent` is "" for all.
+ * @param filters {{providers: string[], continent: string, liveOnly?: boolean}} — `providers` is
+ *   the selected set; `continent` is "" for all; `liveOnly` drops regions
+ *   without a live reading.
  */
 export function applyFilters(regions, filters) {
   const providers = new Set(filters.providers);
   return regions.filter(
-    (r) => providers.has(r.provider) && (!filters.continent || r.continent === filters.continent),
+    (r) =>
+      providers.has(r.provider) &&
+      (!filters.continent || r.continent === filters.continent) &&
+      (!filters.liveOnly || hasLiveData(r)),
   );
 }
 

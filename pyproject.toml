@@ -16,7 +16,7 @@ dev = ["pytest>=8", "ruff>=0.6", "openpyxl>=3.1"]
 update = ["openpyxl>=3.1"]
 
 [tool.setuptools]
-packages = ["rcci", "rcci.providers"]
+packages = ["rcci", "rcci.providers", "rcci.live"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node scripts/serve_site.mjs",
+    "live": "python3 scripts/build_live.py && node scripts/serve_site.mjs --data data/live/latest.json",
     "build": "node scripts/build_site.mjs",
     "test": "node --test \"tests/site/*.test.mjs\"",
     "test:browser": "python3 -m pytest tests/site -q"

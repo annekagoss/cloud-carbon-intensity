@@ -24,6 +24,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from rcci.live import mix
 from rcci.providers import egrid, ember
 from rcci.providers.base import ANNUAL_DIR, ProviderError
 
@@ -48,6 +49,56 @@ def extract_ember(raw: bytes) -> list[tuple]:
     if not latest:
         raise ProviderError("Ember: no intensity rows found; has the format changed?")
     return [(code, *latest[code]) for code in sorted(latest)]
+
+
+EMBER_FUELS = {
+    "Coal": "coal",
+    "Gas": "gas",
+    "Other fossil": "oil",
+    "Bioenergy": "biomass",
+    "Solar": "solar",
+    "Wind": "wind",
+    "Hydro": "hydro",
+    "Nuclear": "nuclear",
+    "Other renewables": "geothermal",
+}
+BURNED = {"coal", "gas", "oil", "biomass"}
+# Ember rounds, so intensities of tiny amounts are unreliable.
+MIN_TWH = 0.5
+
+
+def extract_ember_fuels(raw: bytes) -> list[tuple]:
+    """Emission intensity by fuel, for each country's latest complete year.
+
+    "other" is the average of everything the country burns. It's for generation
+    that a live source doesn't identify, which is mostly small thermal plants.
+    """
+    data: dict[str, dict[int, dict[str, tuple[float, float, str]]]] = {}
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        code = mix.WORLD if row["Area"] == "World" else row["ISO 3 code"]
+        fuel = EMBER_FUELS.get(row["Electricity source"])
+        value = row["Emissions intensity (gCO2e/kWh)"]
+        if not code or not fuel or not value:
+            continue
+        twh, mt = float(row["Generation (TWh)"]), float(row["Emissions (MtCO2e)"])
+        years = data.setdefault(code, {})
+        years.setdefault(int(row["Year"]), {})[fuel] = (twh, mt, value)
+    out = []
+    for code, years in sorted(data.items()):
+        year = max(years)
+        fuels = years[year]
+        out += [
+            (code, fuel, year, value)
+            for fuel, (twh, _, value) in sorted(fuels.items())
+            if twh >= MIN_TWH
+        ]
+        twh = sum(fuels[f][0] for f in BURNED & fuels.keys())
+        mt = sum(fuels[f][1] for f in BURNED & fuels.keys())
+        if twh >= MIN_TWH:
+            out.append((code, "other", year, round(1000 * mt / twh, 3)))
+    if not any(row[0] == mix.WORLD for row in out):
+        raise ProviderError("Ember: no world rows by fuel; has the format changed?")
+    return out
 
 
 def extract_egrid(raw: bytes) -> list[tuple]:
@@ -79,14 +130,14 @@ def get(url: str, local: Path | None) -> bytes:
         return response.read()
 
 
-def write(path: Path, columns: tuple, rows: list[tuple]) -> None:
+def write(path: Path, columns: tuple, rows: list[tuple], year: int = 1) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(columns)
         writer.writerows(rows)
-    years = sorted({row[1] for row in rows})
-    print(f"{path}: {len(rows)} zones, data years {years[0]} to {years[-1]}")
+    years = sorted({row[year] for row in rows})
+    print(f"{path}: {len(rows)} rows, data years {years[0]} to {years[-1]}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -97,9 +148,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     # Extract both before writing, so a bad download changes nothing.
-    ember_rows = extract_ember(get(EMBER_URL, args.ember_file))
+    ember_raw = get(EMBER_URL, args.ember_file)
+    ember_rows = extract_ember(ember_raw)
+    fuel_rows = extract_ember_fuels(ember_raw)
     egrid_rows = extract_egrid(get(EGRID_URL, args.egrid_file))
     write(args.out_dir / "ember.csv", ember.COLUMNS, ember_rows)
+    write(args.out_dir / "ember_fuels.csv", mix.COLUMNS, fuel_rows, year=2)
     write(args.out_dir / "egrid.csv", egrid.COLUMNS, egrid_rows)
     return 0
 

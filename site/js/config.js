@@ -21,6 +21,22 @@ export const PROVIDERS = [
   { id: "azure", name: "Azure" },
 ];
 
+// A reading up to this old can still be called cleaner or dirtier "than usual".
+export const CURRENT_WITHIN_MINUTES = 360;
+
+export const FUEL_LABELS = {
+  coal: "Coal",
+  gas: "Gas",
+  oil: "Oil",
+  other: "Other or unknown",
+  biomass: "Biomass",
+  solar: "Solar",
+  geothermal: "Geothermal",
+  hydro: "Hydro",
+  nuclear: "Nuclear",
+  wind: "Wind",
+};
+
 export const SIGNAL_LABELS = {
   average: "Grid average",
   marginal: "Marginal",
