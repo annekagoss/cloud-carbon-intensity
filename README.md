@@ -91,6 +91,11 @@ docs/        LATEST_JSON.md, METHODOLOGY.md, DATA_SOURCES.md
 tests/       test_regions.py, test_annual.py; site/ unit and browser tests
 ```
 
+## Deploy
+
+A GitHub Pages workflow publishes the page when started by hand. See
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Limitations
 
 - Region locations are approximate. Providers don't publish exact data
