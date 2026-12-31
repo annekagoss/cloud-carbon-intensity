@@ -5,8 +5,9 @@ region on a map, colored by the carbon intensity of its local electricity
 grid, with a ranked list of the cleanest regions.
 
 **Status:** the page itself (`site/`) is built and tested against **synthetic
-sample data**. The region dataset, data providers, scheduled refresh and
-deployment are still to do, so there is no live URL yet.
+sample data**. The region dataset, data providers and scheduled refresh are
+still to do. A manual GitHub Pages deployment is ready but waits for real data,
+so there is no live URL yet. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## What the page does
 
@@ -57,8 +58,9 @@ Both run in CI (`.github/workflows/site.yml`).
 ```
 site/        static page: index.html, css/, js/ (ES modules, no build step), vendor/
 data/sample/ synthetic latest.json used by tests
-scripts/     serve_site.mjs (npm start), make_sample_latest.py (regenerates the sample)
-docs/        LATEST_JSON.md, METHODOLOGY.md, DATA_SOURCES.md
+scripts/     serve_site.mjs (npm start), make_sample_latest.py (regenerates the sample),
+             build_site.mjs (npm run build)
+docs/        LATEST_JSON.md, DEPLOY.md, METHODOLOGY.md, DATA_SOURCES.md
 tests/site/  unit and browser tests
 ```
 

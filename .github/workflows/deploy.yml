@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+# Manual only: a run makes the page public. See docs/DEPLOY.md for the
+# one-time Pages setting and where data/latest.json comes from.
+on:
+  workflow_dispatch:
+  # Proposed refresh, off for now: 06:17 UTC on the 1st of each month. The
+  # data is annual, so this only picks up new yearly figures and corrections.
+  # schedule:
+  #   - cron: "17 6 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Fails early if Pages isn't enabled for the repository.
+      - uses: actions/configure-pages@v6
+
+      # Fails if data/latest.json is missing, unusable or sample data.
+      - name: Assemble site/ and data/latest.json
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -18,6 +18,8 @@ import http.server
 import json
 import math
 import os
+import shutil
+import subprocess
 import threading
 from pathlib import Path
 
@@ -426,3 +428,55 @@ def test_list_still_works_when_map_cannot_load(browser, base_url):
     europe = [r for r in SAMPLE["regions"] if r["continent"] == "Europe"]
     expect(page.locator("#rank-list .rank-row")).to_have_count(len(europe))
     page.close()
+
+
+def test_built_site_works_under_the_github_pages_subpath(browser, tmp_path):
+    """The output of `npm run build`, served as GitHub Pages will serve it.
+
+    Nothing at the root of the host is served, so a path that ignores the
+    /cloud-carbon-intensity/ prefix gives a 404 and fails the test.
+    """
+    build = ["node", "scripts/build_site.mjs", "--allow-sample"]
+    data = ["--data", "data/sample/latest.json"]
+    subprocess.run(build + data, cwd=ROOT, check=True)
+    shutil.copytree(ROOT / "_site", tmp_path / "cloud-carbon-intensity")
+
+    handler = functools.partial(QuietHandler, directory=str(tmp_path))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    host = f"http://127.0.0.1:{server.server_address[1]}/"
+    page = browser.new_page()
+    try:
+        loaded, failed, errors = [], [], []
+
+        def on_response(response):
+            if response.url.startswith(host):
+                (loaded if response.ok else failed).append(response.url)
+
+        page.on("response", on_response)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route(
+            "**/*",
+            lambda r: r.continue_() if r.request.url.startswith(host) else r.abort(),
+        )
+        # The basemap outline is fetched by the map's worker, maybe after "ready".
+        with page.expect_response("**/world-110m.geojson"):
+            page.goto(host + "cloud-carbon-intensity/")
+        page.wait_for_function("document.querySelector('#map').dataset.ready")
+        expect(page.locator(".mk-dot")).to_have_count(len(SAMPLE["regions"]))
+        expect(page.locator("#map")).to_have_attribute("data-basemap", "fallback")
+
+        assert failed == []
+        assert errors == []
+        prefix = host + "cloud-carbon-intensity/"
+        assert all(url.startswith(prefix) for url in loaded)
+        paths = {url.removeprefix(prefix) for url in loaded}
+        assert {
+            "data/latest.json",
+            "css/style.css",
+            "vendor/maplibre-gl/maplibre-gl.mjs",
+            "vendor/natural-earth/world-110m.geojson",
+        } <= paths
+    finally:
+        page.close()
+        server.shutdown()
