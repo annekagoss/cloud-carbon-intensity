@@ -37,7 +37,42 @@ If the OpenFreeMap style or tiles can't be loaded within 8 seconds, the map
 switches to the bundled Natural Earth outline. The markers and the ranked list
 don't depend on the basemap.
 
-## Cloud region locations *(Phase 1)*
+## Cloud regions and grid zones (`data/regions.yaml`)
 
-To be documented per region in `data/regions.yaml`, with a source URL for
-each.
+Checked in October 2026. Each region lists its own `sources`. The official
+documentation sites (docs.aws.amazon.com, cloud.google.com,
+learn.microsoft.com) couldn't be reached from the environment this was built
+in, so the lists were taken from machine-readable copies the providers
+publish on GitHub, pinned to a commit:
+
+| Provider | Region list | Location | Pinned source |
+|---|---|---|---|
+| AWS | 34 regions in the commercial `aws` partition of the AWS SDK's endpoint data | AWS publishes an area per region ("US East (N. Virginia)"), not a city. Where the name is only an area, the marker sits at the commonly reported site and the entry's `note` says so. | [boto/botocore `endpoints.json`](https://github.com/boto/botocore/blob/c6eb7bdfd546bf25a9902e801de483c6e01aa843/botocore/data/endpoints.json) |
+| Google Cloud | 43 public regions | Google's `Location` column, with the city from Google's regions page where it gives one (confirmed by search). | [GoogleCloudPlatform/region-carbon-info 2025.csv](https://github.com/GoogleCloudPlatform/region-carbon-info/blob/74d9bf818f1c6ea5111e26f2d1d4d4c788169129/data/yearly/2025.csv) (Apache-2.0) |
+| Azure | 57 regions in the Azure public cloud, including 8 restricted-access ones | Microsoft's "Physical location" column (a city, state or country). | [MicrosoftDocs/reliability-docs `regions-list.md`](https://github.com/MicrosoftDocs/reliability-docs/blob/f7ca0e795ae928e68c9a2c20e7b071eeaf577fc7/articles/reliability/regions-list.md) (source of learn.microsoft.com/azure/reliability/regions-list) |
+
+Not included:
+
+- **AWS** China (Beijing, Ningxia), GovCloud, ISO and the European Sovereign
+  Cloud. They're separate partitions that need separate accounts.
+- **Google Cloud** `us-central2` (Oklahoma), `us-east2` (Georgia), `us-east7`
+  (Alabama and Tennessee) and `europe-west5`. They appear in Google's
+  carbon data but couldn't be confirmed as public regions.
+- **Azure** sovereign clouds (US Government, China).
+
+Grid zones:
+
+- `electricitymaps_zone` codes are checked against Electricity Maps' zone
+  definitions ([electricitymaps-contrib `config/zones`](https://github.com/electricitymaps/electricitymaps-contrib/tree/b7469384a70f60b31030a98ad5e4e481f495f458/config/zones)),
+  including that each region's coordinates fall inside its zone's bounding
+  box. CI reads that repository at a pinned commit; nothing from it is copied
+  here (it is AGPL-3.0).
+- `ember_country` is the ISO 3166-1 alpha-3 code Ember uses for countries.
+  Whether Ember has a factor for every one of them is checked in Phase 2.
+- `egrid_subregion` (US only) is the EPA eGRID subregion. These were assigned
+  from the region's state and utility and could not be checked against EPA's
+  map from this environment; the uncertain ones are marked low confidence.
+- `watttime_region` is not mapped yet (WattTime is optional in the plan).
+
+The mapping doesn't use the [Cloud Carbon Footprint](https://github.com/cloud-carbon-footprint/cloud-carbon-footprint)
+project's tables: they map regions to emission factors, not to grid zones.
