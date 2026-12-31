@@ -9,8 +9,9 @@ from __future__ import annotations
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import datetime
 
+from .clock import UTC
 from .http import SourceError, get
 from .mix import MATERIAL_SHARE, Reading
 

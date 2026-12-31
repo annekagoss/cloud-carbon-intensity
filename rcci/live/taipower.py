@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
+from .clock import UTC, parse_time
 from .http import SourceError, get
 from .mix import Reading
 
@@ -40,7 +41,7 @@ FUELS = {
 
 def parse(raw: bytes) -> list[Reading]:
     data = json.loads(raw.decode("utf-8-sig"))
-    time = datetime.fromisoformat(data["DateTime"]).replace(tzinfo=TAIPEI)
+    time = parse_time(data["DateTime"]).replace(tzinfo=TAIPEI)
     mix: dict[str, float] = {}
     for unit in data["aaData"]:
         if not unit["機組名稱"].startswith(SUBTOTAL):

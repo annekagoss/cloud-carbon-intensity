@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta
 
+from .clock import parse_time
 from .http import SourceError, get
 from .mix import Reading
 
@@ -33,7 +34,7 @@ def parse(raw: bytes) -> list[Reading]:
             for m in period["generationmix"]
             if m["fuel"] in FUELS and m["perc"] is not None
         }
-        out.append(Reading(datetime.fromisoformat(period["from"]), mix))
+        out.append(Reading(parse_time(period["from"]), mix))
     return out
 
 

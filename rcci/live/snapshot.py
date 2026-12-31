@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 
 from . import mix as m
+from .clock import UTC, parse_time
 
 STALE_AFTER_MINUTES = 180
 # Older than this isn't live in any useful sense. The annual average is shown.
@@ -22,7 +23,7 @@ NOT_COVERED = "No free public live source covers this grid."
 def _checked(state: dict | None, now: datetime) -> timedelta:
     """Time since the zone's source last answered."""
     at = (state or {}).get("checked")
-    return now - datetime.fromisoformat(at) if at else timedelta.max
+    return now - parse_time(at) if at else timedelta.max
 
 
 def collect(
@@ -47,10 +48,9 @@ def collect(
 
     readings: dict[str, list] = {}
     with ThreadPoolExecutor() as pool:
-        results = list(pool.map(fetch, sources.values()))
-    for (source_id, module), (result, err) in zip(
-        sources.items(), results, strict=True
-    ):
+        jobs = {k: pool.submit(fetch, module) for k, module in sources.items()}
+    for source_id, module in sources.items():
+        result, err = jobs[source_id].result()
         readings.update(result)
         absent = sorted(module.ZONES.keys() - result.keys())
         log(
@@ -127,7 +127,7 @@ def _usable(state: dict | None, now: datetime) -> dict | None:
     latest = (state or {}).get("latest")
     if not latest:
         return None
-    age = now - datetime.fromisoformat(latest["datetime"])
+    age = now - parse_time(latest["datetime"])
     reachable = _checked(state, now) <= timedelta(hours=6)
     return latest if age <= (MAX_AGE if reachable else MAX_SAVED_AGE) else None
 

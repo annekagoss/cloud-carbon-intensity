@@ -9,8 +9,9 @@ import csv
 import io
 import re
 import zipfile
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
+from .clock import UTC
 from .http import SourceError, get
 from .mix import Reading
 

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from .clock import UTC, parse_time
 from .http import SourceError, get
 from .mix import Reading
 
@@ -38,7 +39,7 @@ def parse(raw: bytes) -> list[Reading]:
         # Hours still to come are listed with a total of zero.
         if not values.get("total"):
             continue
-        time = datetime.fromisoformat(hour["date"]).replace(tzinfo=zone)
+        time = parse_time(hour["date"]).replace(tzinfo=zone)
         mix = {to: values[fr] for fr, to in FUELS.items() if values.get(fr) is not None}
         out.append(Reading(time.astimezone(UTC), mix))
     return out

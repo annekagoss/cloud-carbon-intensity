@@ -1,5 +1,5 @@
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -16,6 +16,7 @@ from rcci.live import (
     taipower,
 )
 from rcci.live import mix as m
+from rcci.live.clock import UTC
 from rcci.live.http import SourceError
 from rcci.live.snapshot import build_live_snapshot, collect, refresh
 from rcci.regions import load_regions

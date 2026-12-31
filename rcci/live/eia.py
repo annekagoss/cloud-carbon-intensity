@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import csv
 import io
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 
+from .clock import UTC
 from .http import SourceError, get
 from .mix import Reading
 

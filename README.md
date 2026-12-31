@@ -39,7 +39,7 @@ so no API key reaches the browser. The format is in
 Needs Node 22+. There are no dependencies to install.
 
 ```sh
-npm run live                                  # fetch live data, then serve it (also needs Python 3.11+)
+npm run live                                  # fetch live data, then serve it (also needs Python 3.9+)
 npm start                                     # annual averages only, http://127.0.0.1:8000/
 npm start -- --port 3000                      # another port
 npm start -- --data path/to/latest.json       # serve a specific data file

@@ -9,8 +9,9 @@ from __future__ import annotations
 import csv
 import io
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
+from .clock import UTC, parse_time
 from .http import SourceError, get
 from .mix import Reading
 
@@ -59,7 +60,7 @@ def parse(text: str, subsystem: str = "SE") -> list[Reading]:
         hours[row[0]][FUELS.get(row[7], "other")] += float(row[11])
     return [
         Reading(
-            datetime.fromisoformat(t).replace(tzinfo=BRASILIA).astimezone(UTC),
+            parse_time(t).replace(tzinfo=BRASILIA).astimezone(UTC),
             dict(mix),
         )
         for t, mix in sorted(hours.items())

@@ -17,13 +17,14 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # so this runs without installing the package
 
 from rcci.live import SOURCES
+from rcci.live.clock import UTC
 from rcci.live.mix import load_factors
 from rcci.live.snapshot import build_live_snapshot, collect, refresh
 

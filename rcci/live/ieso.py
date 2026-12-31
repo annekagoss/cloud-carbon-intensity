@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
+from .clock import UTC, parse_time
 from .http import SourceError, get
 from .mix import Reading
 
@@ -46,7 +47,7 @@ def parse(raw: bytes) -> list[Reading]:
     day = _find(root, "Date")
     if day is None:
         raise SourceError("IESO: report format changed")
-    midnight = datetime.fromisoformat(day.text).replace(tzinfo=EST)
+    midnight = parse_time(day.text).replace(tzinfo=EST)
     hours: dict[int, dict[str, float]] = {}
     for generator in (e for e in root.iter() if _tag(e) == "Generator"):
         kind = _find(generator, "FuelType").text
