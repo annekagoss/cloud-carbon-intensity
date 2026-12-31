@@ -1,6 +1,6 @@
 # `latest.json` format
 
-`latest.json` is the only thing the site reads. The data refresh (Phase 4)
+`latest.json` is the only thing the site reads. `scripts/build_latest.py`
 writes it and the page (`site/`) renders it. The page never calls a carbon
 API itself, so no API key ever reaches the browser.
 
@@ -14,7 +14,9 @@ data/latest.json
 ```
 
 A complete example is in [`data/sample/latest.json`](../data/sample/latest.json),
-made by `scripts/make_sample_latest.py`. Its values are synthetic.
+made by `scripts/make_sample_latest.py`. Its values are synthetic. The real
+file, [`data/latest.json`](../data/latest.json), is written by
+`scripts/build_latest.py` from annual averages.
 
 ## Top level
 
@@ -24,8 +26,9 @@ made by `scripts/make_sample_latest.py`. Its values are synthetic.
 | `generated_at` | ISO 8601 UTC string | yes | When the refresh that wrote this file finished. Shown as "Updated …". |
 | `signal_type` | `"average"` \| `"marginal"` \| `"static_annual"` | yes | The signal this snapshot shows. The whole map uses one signal type. |
 | `unit` | string | no | Defaults to `"gCO2eq/kWh"`. |
-| `stale_after_minutes` | number | no | If `generated_at` is older than this, the page shows a "data is out of date" warning. A live reading that was already older than this at `generated_at` is marked stale. Defaults to `180`. |
+| `stale_after_minutes` | number | no | If `generated_at` is older than this, the page shows a "data is out of date" warning. Annual snapshots use 576000 (400 days). A live reading that was already older than this at `generated_at` is marked stale. Defaults to `180`. |
 | `is_sample` | boolean | no | `true` for synthetic data. The page shows a "sample data" banner. |
+| `notice` | string \| null | no | A caveat about the whole snapshot, shown above the map. |
 | `sources` | object | yes | Source id → source description (below). |
 | `regions` | array | yes | One entry per cloud region (below). |
 

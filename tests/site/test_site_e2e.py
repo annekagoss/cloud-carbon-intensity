@@ -387,6 +387,23 @@ def test_real_data_pill_and_annual_snapshot(open_page):
     expect(page.locator(".badge", has_text="Annual avg")).to_have_count(0)
 
 
+def test_committed_real_data(open_page):
+    data = json.loads((ROOT / "data" / "latest.json").read_text(encoding="utf-8"))
+    page = open_page(data, now=data["generated_at"])
+    expect(page.locator(".status-pill")).to_have_text("Annual averages")
+    expect(page.locator(".notice", has_text="Sample data")).to_have_count(0)
+    expect(page.locator(".notice-warning")).to_have_count(0)
+    expect(page.locator(".notice", has_text="Comparing regions.")).to_have_count(1)
+    expect(page.locator(".mk-dot")).to_have_count(len(data["regions"]))
+    have = [r for r in data["regions"] if r["intensity"]]
+    expect(page.locator("#rank-list .rank-row")).to_have_count(len(have))
+    unranked = page.locator("#unranked .rank-row")
+    expect(unranked).to_have_count(len(data["regions"]) - len(have))
+    expect(unranked.first).to_contain_text("us-west4")
+    expect(page.locator("#credits")).to_contain_text("EPA eGRID")
+    expect(page.locator("#credits")).to_contain_text("CC BY 4.0")
+
+
 def test_live_pill_for_real_fresh_data(open_page):
     data = copy.deepcopy(SAMPLE)
     data["is_sample"] = False
