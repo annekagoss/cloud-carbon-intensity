@@ -1,9 +1,5 @@
 # Methodology
 
-> **Status:** the site shows annual averages for every region. There is no
-> live data yet, so the parts about live readings and fallbacks describe
-> what the page supports, not what it shows today.
-
 ## What the map shows
 
 Each marker is a public cloud region from AWS, Google Cloud or Azure. Its
@@ -18,7 +14,50 @@ It does **not** show:
 - the data center's exact location. Providers don't publish exact sites, so
   each region is placed at the city or area it's commonly associated with.
 
-## Where the values come from
+## Live values
+
+Free live sources publish how much electricity each fuel is generating, not a
+comparable carbon intensity. So every live value is worked out the same way:
+
+1. Take the source's latest hour (or shorter period) in which every fuel that
+   makes up more than 1% of the last day's generation has been reported. Some
+   operators report gas or coal hours after wind, and an hour without them would
+   look far too clean.
+2. Multiply each fuel's share by its lifecycle emission factor and add them up.
+
+The factors are Ember's, per country and fuel, for its latest year
+(`data/annual/ember_fuels.csv`). For example, coal is 965 g/kWh in Germany and
+950 in the US, gas is 431 and 537, and wind, hydro and nuclear are 5 to 24. This
+puts live values on the same basis as Ember's annual averages. Fuels a country
+hardly uses get the world average.
+
+What to know about them:
+
+- **Unidentified generation** ("other", waste, cogeneration) gets the average
+  factor of everything that country burns. It matters most in the Netherlands,
+  where about a quarter of reported generation is "other".
+- **Imports aren't counted.** A region that imports coal power looks cleaner than
+  it is, and Grant County in Washington (`azure:westus2`) shows only its own dams.
+- **Batteries and pumped storage are left out**, because that electricity was
+  counted when it was first generated.
+- **Rooftop solar** is included in Australia and Brazil. In the US and Ontario it
+  isn't metered.
+- **Europe is national.** Milan gets the figure for all of Italy.
+- Taiwan's cogeneration counts as "other". Québec's "other renewables" count as
+  biomass.
+
+A reading older than three hours says how old it is. US and Brazilian data comes
+out a day late. A source that stops answering keeps its last reading for up to a
+day, then its regions go back to the annual average.
+
+### Cleaner or dirtier than usual
+
+The badge compares a reading with the average of the same grid's previous seven
+days, and appears when it's more than 15% away and at most six hours old. It needs
+five days of history. For Europe, Australia, Taiwan and Québec that history has to
+build up from hourly refreshes first.
+
+## Annual averages
 
 | Regions | Source | Data year | Published figure used |
 |---|---|---|---|
@@ -32,7 +71,7 @@ decimal. Each region's details show its own data year and source.
 A region whose source has no value is shown as "No data". Nothing is
 estimated or borrowed from another source. That currently applies to one
 region of 134, `gcp:us-west4` (Las Vegas), because its eGRID subregion hasn't
-been confirmed.
+been confirmed. It does have live data.
 
 ### The two sources don't measure quite the same thing
 
@@ -73,34 +112,32 @@ Each snapshot (`latest.json`) has a single `signal_type`. A region whose value
 has any other signal type is shown in gray as "not comparable" and isn't
 ranked.
 
-The annual figures shown now are averages. If live data is added, the plan is
-to keep showing **average** intensity.
+Both the live and the annual values shown are averages.
 
-## When live data isn't available
+## Where there is no live data
 
-If live data for a region can't be fetched, the refresh falls back to a
-**static annual average** for that grid (for example from Ember or EPA
-eGRID). On the page these regions:
+Regions without a live reading show the **annual average** for their grid from
+Ember or EPA eGRID. On the page they:
 
 - are drawn as a **hollow ring** instead of a filled dot,
 - carry an **"Annual avg"** badge in the ranked list,
 - say "Annual average (year), standing in for live data" in their details.
 
 They're still ranked, because an annual average is a reasonable estimate. But
-at any given hour the real value can be much higher or lower.
+at any given hour the real value can be much higher or lower. "Live only" hides
+them.
 
-If the whole snapshot is annual averages (for example, running without any
-API keys), the page says so in a banner. The list is then titled "Cleanest
-regions by annual average" instead of "right now".
+`data/latest.json` holds annual averages only. When the page shows that file, a
+banner says so, and the list is titled "Cleanest regions by annual average".
 
 ## Freshness
 
 - `generated_at` is shown as "Updated …". If it's older than
   `stale_after_minutes` (default 180, i.e. three missed hourly refreshes), a
   warning says the data is out of date. Annual snapshots use 400 days.
-- A live reading that was already older than that threshold when the
-  snapshot was made gets a **"Stale"** badge. That region's source stopped
-  updating even though the refresh itself ran.
+- A live reading that was already older than that when the snapshot was made says
+  how old it is. If it's also later than its source normally publishes, it gets a
+  **"Stale"** badge instead.
 - Values the source labels as estimated get an **"Estimated"** badge.
 
 ## Colors

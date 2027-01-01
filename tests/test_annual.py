@@ -133,6 +133,27 @@ def test_ember_extract_rejects_duplicates_and_empty():
         updater.extract_ember(EMBER_HEAD.encode())
 
 
+def test_ember_fuel_factors_skip_traces_and_average_what_is_burned():
+    head = (
+        "Area,ISO 3 code,Year,Electricity source,Generation (TWh),"
+        "Emissions (MtCO2e),Emissions intensity (gCO2e/kWh)\n"
+    )
+    raw = head + (
+        "Sweden,SWE,2001,Gas,9,9,999\n"
+        "Sweden,SWE,2002,Gas,3,1.5,500\n"
+        "Sweden,SWE,2002,Bioenergy,1,0.2,200\n"
+        "Sweden,SWE,2002,Coal,0.1,0.1,1000\n"
+        "Sweden,SWE,2002,Total generation,4,1.7,425\n"
+        "World,,2002,Wind,5,0.05,10\n"
+    )
+    assert load_updater().extract_ember_fuels(raw.encode()) == [
+        ("SWE", "biomass", 2002, "200"),
+        ("SWE", "gas", 2002, "500"),
+        ("SWE", "other", 2002, 439.024),
+        ("WORLD", "wind", 2002, "10"),
+    ]
+
+
 def egrid_book(name):
     book = openpyxl.Workbook()
     sheet = book.active

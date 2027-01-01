@@ -8,7 +8,7 @@ import {
   REPO_URL,
   SHEET_QUERY,
 } from "./config.js";
-import { DataError, isSnapshotStale, normalizeSnapshot } from "./data.js";
+import { DataError, hasLiveData, isSnapshotStale, normalizeSnapshot } from "./data.js";
 import { buildDetails, el, providerName } from "./details.js";
 import { isDefaultFilter, parseHash, toHash } from "./filters.js";
 import { formatDateTime, formatRelative, formatUnit, formatValue } from "./format.js";
@@ -25,6 +25,8 @@ const dom = {
   notices: $("notices"),
   providerOptions: $("provider-options"),
   continent: $("continent"),
+  liveFilter: $("live-filter"),
+  liveOnly: $("live-only"),
   count: $("count"),
   reset: $("reset"),
   map: $("map"),
@@ -105,7 +107,7 @@ async function main() {
   }
   app.mapCtl.setRegions(snapshot.regions);
   app.mapCtl.setVisible(new Set(filtered().map((r) => r.id)));
-  app.mapCtl.fitTo(app.state.continent ? filtered() : snapshot.regions, { animate: false });
+  app.mapCtl.fitTo(app.state.continent || app.state.liveOnly ? filtered() : snapshot.regions, { animate: false });
   if (app.state.region) {
     app.sheetOpen = true;
     app.mapCtl.select(app.state.region, { fly: true, popup: !useSheet() });
@@ -226,7 +228,9 @@ function onHashChange() {
     regionIds: new Set(app.snapshot.regions.map((r) => r.id)),
   });
   const filtersChanged =
-    next.continent !== app.state.continent || next.providers.join() !== app.state.providers.join();
+    next.continent !== app.state.continent ||
+    next.liveOnly !== app.state.liveOnly ||
+    next.providers.join() !== app.state.providers.join();
   const regionChanged = next.region !== app.state.region;
   app.state = { ...next, region: app.state.region };
   if (filtersChanged) update();
@@ -307,7 +311,7 @@ function renderNotices() {
       body: "Each region shows its grid's average for a recent year. At any given hour the real value can be much higher or lower.",
     });
   }
-  if (s.notice) notices.push({ kind: "info", title: "Comparing regions.", body: s.notice });
+  if (s.notice) notices.push({ kind: "info", title: s.signalType === "static_annual" ? "Comparing regions." : "Live where available.", body: s.notice });
   dom.notices.replaceChildren(...notices.map(notice));
 }
 
@@ -351,9 +355,19 @@ function renderFilters() {
     app.state.continent = dom.continent.value;
     update();
   });
+  // Only useful when the snapshot mixes live readings and annual averages.
+  const { regions } = app.snapshot;
+  const mixed = regions.some(hasLiveData) && regions.some((r) => r.status === "fallback");
+  dom.liveFilter.hidden = !mixed;
+  if (!mixed) app.state.liveOnly = false;
+  dom.liveOnly.addEventListener("change", () => {
+    app.state.liveOnly = dom.liveOnly.checked;
+    update();
+  });
   dom.reset.addEventListener("click", () => {
     app.state.providers = [...app.providers];
     app.state.continent = "";
+    app.state.liveOnly = false;
     update();
   });
 }
@@ -363,6 +377,7 @@ function syncFilterControls() {
     input.checked = app.state.providers.includes(input.value);
   }
   dom.continent.value = app.state.continent;
+  dom.liveOnly.checked = app.state.liveOnly;
 }
 
 function renderLegend() {

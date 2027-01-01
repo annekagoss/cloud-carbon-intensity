@@ -4,3 +4,6 @@ __pycache__/
 .ruff_cache/
 _site/
 *.egg-info/
+
+# Written by scripts/build_live.py
+/data/live/

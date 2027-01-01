@@ -690,6 +690,7 @@ select {
   white-space: nowrap;
 }
 .badge-estimate { background: var(--hover-wash); }
+.badge-cleaner, .badge-dirtier { color: var(--ink); }
 .badge-warning { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--ink); }
 .badge-icon {
   display: inline-grid;
@@ -731,6 +732,8 @@ select {
 
 .details { max-width: 280px; }
 .rank-details .details { max-width: none; }
+/* Keep the popup inside the map, below or above its marker. */
+.maplibregl-popup-content .details { max-height: min(300px, 34vh); overflow-y: auto; }
 .details-title { margin: 0; padding-right: 20px; font-size: 14px; }
 .details-name { margin: 0; color: var(--ink-2); font-size: 13px; }
 .details-value { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; }
@@ -745,6 +748,18 @@ select {
 }
 .details-list dt { color: var(--ink-2); }
 .details-list dd { margin: 0; overflow-wrap: anywhere; }
+.mix { margin-top: 10px; }
+.mix-title { margin: 0 0 4px; color: var(--ink-2); }
+.mix-list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.mix-list li {
+  display: grid;
+  grid-template-columns: 8.5em minmax(40px, 1fr) 2.8em;
+  align-items: center;
+  gap: 8px;
+}
+.mix-track { height: 8px; }
+.mix-bar { display: block; min-width: 2px; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+.mix-share { text-align: right; font-variant-numeric: tabular-nums; }
 .details-notes { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
 .details-notes li + li { margin-top: 2px; }
 

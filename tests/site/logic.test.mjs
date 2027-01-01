@@ -5,12 +5,14 @@ import { describe, it } from "node:test";
 
 import {
   DataError,
+  isReadingDelayed,
   isReadingStale,
   isSnapshotStale,
   normalizeSnapshot,
   regionStatus,
   safeUrl,
 } from "../../site/js/data.js";
+import { badges } from "../../site/js/details.js";
 import { parseHash, toHash } from "../../site/js/filters.js";
 import { formatDateTime, formatRelative, formatUnit, formatValue } from "../../site/js/format.js";
 import { layoutMarkers } from "../../site/js/layout.js";
@@ -176,6 +178,12 @@ describe("filtering and ranking", () => {
     assert.equal(applyFilters(s.regions, { providers: [], continent: "" }).length, 0);
   });
 
+  it("filters to live readings", () => {
+    const out = applyFilters(s.regions, { providers: ["aws", "gcp", "azure"], continent: "", liveOnly: true });
+    assert.ok(out.length > 0 && out.length < s.regions.length);
+    assert.ok(out.every((r) => r.status === "ok"));
+  });
+
   it("ranks cleanest first and shares ranks for equal displayed values", () => {
     const snap = normalizeSnapshot(minimal());
     const { ranked, unranked } = rankRegions(snap.regions);
@@ -196,9 +204,9 @@ describe("URL hash", () => {
   const ctx = { providers: ["aws", "gcp", "azure"], continents: ["Europe", "North America"], regionIds: new Set(["aws:eu-west-1"]) };
 
   it("round-trips non-default state", () => {
-    const state = { providers: ["aws", "azure"], continent: "North America", region: "aws:eu-west-1" };
+    const state = { providers: ["aws", "azure"], continent: "North America", liveOnly: true, region: "aws:eu-west-1" };
     const hash = toHash(state, ctx.providers);
-    assert.equal(hash, "#provider=aws,azure&continent=North+America&region=aws:eu-west-1");
+    assert.equal(hash, "#provider=aws,azure&continent=North+America&live=1&region=aws:eu-west-1");
     assert.deepEqual(parseHash(hash, ctx), state);
   });
 
@@ -208,7 +216,7 @@ describe("URL hash", () => {
 
   it("ignores unknown values", () => {
     const state = parseHash("#provider=aws,ibm&continent=Atlantis&region=nope", ctx);
-    assert.deepEqual(state, { providers: ["aws"], continent: "", region: "" });
+    assert.deepEqual(state, { providers: ["aws"], continent: "", liveOnly: false, region: "" });
   });
 });
 
@@ -264,5 +272,30 @@ describe("formatting", () => {
     const opts = { locale: "en-GB", timeZone: "UTC" };
     assert.equal(formatDateTime(Date.parse("2026-10-09T09:05:00Z"), now, opts), "09:05 UTC");
     assert.equal(formatDateTime(Date.parse("2026-10-07T09:05:00Z"), now, opts), "7 Oct, 09:05 UTC");
+  });
+});
+
+describe("live reading age", () => {
+  const snapshot = (hoursOld, expectedLagMinutes) => {
+    const raw = minimal();
+    const at = Date.parse(raw.generated_at) - hoursOld * 3_600_000;
+    const { intensity } = raw.regions[0];
+    Object.assign(intensity, { datetime: new Date(at).toISOString(), compared_with_usual: "cleaner", usual: 500 });
+    raw.sources = { [intensity.source]: { name: "S", expected_lag_minutes: expectedLagMinutes } };
+    return normalizeSnapshot(raw);
+  };
+  const ages = (s) => [isReadingDelayed(s.regions[0], s), isReadingStale(s.regions[0], s)];
+
+  it("separates sources that always publish late from ones that stopped", () => {
+    assert.deepEqual(ages(snapshot(1, 48 * 60)), [false, false]);
+    assert.deepEqual(ages(snapshot(30, 48 * 60)), [true, false]);
+    assert.deepEqual(ages(snapshot(50, 48 * 60)), [false, true]);
+    assert.deepEqual(ages(snapshot(30, undefined)), [false, true]);
+  });
+
+  it("only calls a current reading cleaner than usual", () => {
+    const labels = (s) => badges(s.regions[0], { snapshot: s, now: s.generatedAt }).map((b) => b.label);
+    assert.ok(labels(snapshot(1, 48 * 60)).includes("↓ Cleaner than usual"));
+    assert.ok(!labels(snapshot(30, 48 * 60)).some((l) => l.includes("than usual")));
   });
 });

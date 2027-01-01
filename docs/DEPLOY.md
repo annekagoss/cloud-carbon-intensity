@@ -1,38 +1,42 @@
 # Deploying to GitHub Pages
 
-`.github/workflows/deploy.yml` publishes `site/` and `data/latest.json` at
-`https://annekagoss.github.io/cloud-carbon-intensity/`. It only runs when
-someone starts it, and only from `main`. **A run makes the page public.**
+`.github/workflows/deploy.yml` fetches live grid data and publishes the page at
+`https://annekagoss.github.io/cloud-carbon-intensity/`. It only runs from
+`main`. **A run makes the page public.**
 
 ## Before the first deployment
 
-1. **Real data.** The workflow publishes the `data/latest.json` committed on
-   `main`. It stops at "Assemble" and publishes nothing if the file is missing,
-   unusable by the page, or sample data (`is_sample: true`).
-2. **Pages setting (once).** In the repository, open
-   [Settings → Pages](https://github.com/annekagoss/cloud-carbon-intensity/settings/pages)
-   and under "Build and deployment", set **Source** to **GitHub Actions**.
+In the repository, open
+[Settings → Pages](https://github.com/annekagoss/cloud-carbon-intensity/settings/pages)
+and under "Build and deployment", set **Source** to **GitHub Actions**.
 
-## Deploy
+## Deploy once
 
 Open [Actions → Deploy to GitHub Pages](https://github.com/annekagoss/cloud-carbon-intensity/actions/workflows/deploy.yml),
 choose **Run workflow** and keep the branch on `main`. The run's `deploy` job
 links to the live page.
 
-## Automatic deployment (proposed, off)
+## Refresh every hour
 
-The data is annual and `data/latest.json` is committed after review, so a
-timed schedule would only republish the same file. Instead, the workflow has a
-commented-out `push` trigger that deploys when `data/latest.json` or `site/`
-changes on `main`. Uncomment it once the page is meant to be public.
+A page that isn't refreshed says "Out of date" after three hours. To refresh it
+hourly, open
+[Settings → Secrets and variables → Actions → Variables](https://github.com/annekagoss/cloud-carbon-intensity/settings/variables/actions)
+and add a repository variable `HOURLY_REFRESH` with the value `true`. Delete it
+to stop.
 
-New yearly figures still need someone to update and commit the data. A check
-once or twice a year is enough.
+- It needs no API keys, and Actions minutes are free for public repositories.
+- GitHub often starts scheduled runs late, and turns them off after 60 days
+  without a commit to the repository.
+- Each run saves the last readings in the Actions cache for the next one. If the
+  cache is lost, "cleaner than usual" badges come back after a few days.
+- If no live source answers, the committed annual averages are published. The
+  build stops, and publishes nothing, if the data is unusable or is sample data.
 
 ## Check a build locally
 
 ```sh
-npm run build                 # writes _site/, needs a real data/latest.json
+npm run build                 # writes _site/ with the annual averages
+python3 scripts/build_live.py && npm run build -- --data data/live/latest.json   # live
 npm run build -- --data data/sample/latest.json --allow-sample   # sample data
 ```
 

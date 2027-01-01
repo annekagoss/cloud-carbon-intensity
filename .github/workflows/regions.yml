@@ -47,10 +47,27 @@ jobs:
         run: python scripts/validate_regions.py --electricitymaps-config "$ELECTRICITYMAPS_CONFIG"
 
       - name: Tests
-        run: python -m pytest tests/test_regions.py tests/test_annual.py -q
+        run: python -m pytest tests/test_regions.py tests/test_annual.py tests/test_live.py -q
 
       - name: data/latest.json is up to date with its inputs
         run: |
           now=$(python -c 'import json; print(json.load(open("data/latest.json"))["generated_at"])')
           python scripts/build_latest.py --now "$now" --out "$RUNNER_TEMP/latest.json"
           diff -u data/latest.json "$RUNNER_TEMP/latest.json"
+
+  # `npm run live` uses whatever python3 is on the machine. On a Mac that can be
+  # Apple's 3.9.
+  live-python39:
+    runs-on: ubuntu-24.04  # newer images have no Python 3.9
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Tests
+        run: |
+          pip install pytest PyYAML
+          python -m pytest tests/test_live.py -q

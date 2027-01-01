@@ -1,9 +1,9 @@
 // Region details, shared by the map popup and the expanded list row.
 // All data strings go in through textContent, never innerHTML.
 
-import { PROVIDERS, SIGNAL_LABELS } from "./config.js";
-import { isReadingStale } from "./data.js";
-import { formatDateTime, formatRelative, formatUnit, formatValue } from "./format.js";
+import { CURRENT_WITHIN_MINUTES, FUEL_LABELS, PROVIDERS, SIGNAL_LABELS } from "./config.js";
+import { isReadingDelayed, isReadingStale } from "./data.js";
+import { formatDateTime, formatRelative, formatShare, formatUnit, formatValue } from "./format.js";
 
 const PROVIDER_NAMES = new Map(PROVIDERS.map((p) => [p.id, p.name]));
 
@@ -46,7 +46,7 @@ export function badges(region, ctx) {
     out.push({ label: "Not comparable", kind: "muted", title: "Different signal type from the rest of the map" });
   }
   if (region.status === "fallback") {
-    out.push({ label: "Annual avg", kind: "estimate", title: "Live data unavailable. Showing this grid's annual average." });
+    out.push({ label: "Annual avg", kind: "estimate", title: "No live data for this grid. Showing its annual average." });
   } else if (region.intensity?.isEstimate && liveView) {
     out.push({ label: "Estimated", kind: "estimate", title: "The data source marks this value as estimated" });
   }
@@ -57,10 +57,52 @@ export function badges(region, ctx) {
       title: `Reading is from ${formatRelative(region.intensity.datetime, ctx.now)}`,
     });
   }
+  if (isReadingDelayed(region, ctx.snapshot)) {
+    out.push({
+      label: `Data from ${formatRelative(region.intensity.datetime, ctx.now)}`,
+      kind: "estimate",
+      title: "This grid's operator publishes its hourly data late",
+    });
+  }
+  const current = ctx.snapshot.generatedAt - region.intensity?.datetime <= CURRENT_WITHIN_MINUTES * 60_000;
+  const compared = region.intensity?.comparedWithUsual;
+  if (current && !isReadingStale(region, ctx.snapshot) && (compared === "cleaner" || compared === "dirtier")) {
+    out.push({
+      label: compared === "cleaner" ? "↓ Cleaner than usual" : "↑ Dirtier than usual",
+      kind: compared,
+      title: usualText(region.intensity),
+    });
+  }
   if (region.lowConfidence) {
     out.push({ label: "Approx. mapping", kind: "muted", title: region.note ?? "Location or grid zone mapping is uncertain" });
   }
   return out;
+}
+
+function usualText(i) {
+  if (i.usual === null) return null;
+  const change = Math.round((i.value / i.usual - 1) * 100);
+  const how = change === 0 ? "same as" : `${Math.abs(change)}% ${change < 0 ? "below" : "above"}`;
+  return `${how} its 7-day average (${formatValue(i.usual)})`;
+}
+
+/** Share of generation by fuel. One bar color: the name and number carry the meaning. */
+function mixChart(mix) {
+  const root = el("div", "mix");
+  root.append(el("p", "mix-title", "Electricity generated from"));
+  const list = el("ul", "mix-list");
+  for (const [fuel, share] of mix) {
+    const li = el("li");
+    const track = el("span", "mix-track");
+    track.setAttribute("aria-hidden", "true");
+    const bar = el("span", "mix-bar");
+    bar.style.width = `${share}%`;
+    track.append(bar);
+    li.append(el("span", "mix-name", FUEL_LABELS[fuel] ?? fuel), track, el("span", "mix-share", formatShare(share)));
+    list.append(li);
+  }
+  root.append(list);
+  return root;
 }
 
 export function badgeList(items) {
@@ -84,7 +126,7 @@ function signalText(region, snapshot) {
     return region.status === "fallback" ? `${label}${year}, standing in for live data` : `${label}${year}`;
   }
   if (region.status === "incomparable") return `${label}, not comparable with the rest of this map`;
-  return `${label}, live`;
+  return `${label}, ${isReadingDelayed(region, snapshot) ? "hourly data published late" : "live"}`;
 }
 
 function timeText(region, ctx) {
@@ -122,6 +164,7 @@ export function buildDetails(region, ctx, { header = true } = {}) {
     if (b.length) root.append(badgeList(b));
   }
 
+  if (region.intensity?.mix.length) root.append(mixChart(region.intensity.mix));
   const dl = el("dl", "details-list");
   const row = (term, value) => {
     if (value == null || value === "") return;
@@ -133,10 +176,17 @@ export function buildDetails(region, ctx, { header = true } = {}) {
   };
   const place = [region.city, region.country].filter(Boolean).join(", ");
   row("Location", place ? `${place} (approximate)` : null);
-  row("Continent", region.continent);
+  if (!region.intensity?.mix.length) row("Continent", region.continent);
   row("Grid zone", region.intensity?.zone ?? region.zones.electricitymaps ?? Object.values(region.zones)[0] ?? "Not mapped");
   row("Signal", signalText(region, ctx.snapshot));
   row("Data time", timeText(region, ctx));
+  if (region.intensity?.signalType !== "static_annual") {
+    if (region.intensity?.usual) row("Vs. usual", usualText(region.intensity));
+    if (region.annual) {
+      const year = region.annual.period ? ` (${region.annual.period})` : "";
+      row("Annual average", `${formatValue(region.annual.value)} ${unit}${year}`);
+    }
+  }
   const source = region.intensity && ctx.snapshot.sources[region.intensity.source];
   if (source) {
     if (source.url) {

@@ -11,6 +11,8 @@ import { binIndex } from "./scale.js";
 
 export const SIGNAL_TYPES = ["average", "marginal", "static_annual"];
 
+const COMPARISONS = ["cleaner", "similar", "dirtier"];
+
 export class DataError extends Error {}
 
 /**
@@ -40,7 +42,23 @@ export function isRanked(region) {
 export function isReadingStale(region, snapshot) {
   const i = region.intensity;
   if (!i || i.signalType === "static_annual") return false;
-  return snapshot.generatedAt - i.datetime > snapshot.staleAfterMs;
+  const expected = snapshot.sources[i.source]?.expectedLagMs ?? 0;
+  return snapshot.generatedAt - i.datetime > Math.max(snapshot.staleAfterMs, expected);
+}
+
+/**
+ * True for a reading that is hours or days old only because its source always
+ * publishes that late (expected_lag_minutes). Older than that is stale.
+ */
+export function isReadingDelayed(region, snapshot) {
+  const i = region.intensity;
+  if (!i || i.signalType === "static_annual") return false;
+  return snapshot.generatedAt - i.datetime > snapshot.staleAfterMs && !isReadingStale(region, snapshot);
+}
+
+/** A reading from the grid itself, whether current or published late. */
+export function hasLiveData(region) {
+  return region.status === "ok" && region.intensity.signalType !== "static_annual";
 }
 
 export function isSnapshotStale(snapshot, now) {
@@ -129,6 +147,7 @@ function normalizeRegion(r, snapshot) {
     zones: normalizeZones(r.zones),
     lowConfidence: r.confidence === "low",
     note: nonEmptyString(r.note),
+    annual: normalizeAnnual(r.annual),
     intensity,
     status,
     value,
@@ -156,7 +175,23 @@ function normalizeIntensity(i, snapshot) {
     estimationMethod: nonEmptyString(i.estimation_method),
     fallback: i.fallback === true,
     fallbackReason: nonEmptyString(i.fallback_reason),
+    mix: normalizeMix(i.mix),
+    usual: positiveNumber(i.usual),
+    comparedWithUsual: COMPARISONS.includes(i.compared_with_usual) ? i.compared_with_usual : null,
   };
+}
+
+/** {"hydro": 86.3, …} → [["hydro", 86.3], …], largest first. */
+function normalizeMix(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [];
+  return Object.entries(raw)
+    .filter(([, share]) => positiveNumber(share) !== null && share <= 100)
+    .sort((a, b) => b[1] - a[1]);
+}
+
+function normalizeAnnual(raw) {
+  const value = positiveNumber(raw?.value);
+  return value === null ? null : { value, source: nonEmptyString(raw.source), period: nonEmptyString(raw.period) };
 }
 
 function normalizeSources(raw) {
@@ -171,6 +206,7 @@ function normalizeSources(raw) {
       attribution: nonEmptyString(s.attribution),
       license: nonEmptyString(s.license),
       licenseUrl: safeUrl(s.license_url),
+      expectedLagMs: (positiveNumber(s.expected_lag_minutes) ?? 0) * 60_000,
     };
   }
   return out;

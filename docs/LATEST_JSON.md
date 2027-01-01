@@ -16,7 +16,8 @@ data/latest.json
 A complete example is in [`data/sample/latest.json`](../data/sample/latest.json),
 made by `scripts/make_sample_latest.py`. Its values are synthetic. The real
 file, [`data/latest.json`](../data/latest.json), is written by
-`scripts/build_latest.py` from annual averages.
+`scripts/build_latest.py` from annual averages. `scripts/build_live.py` lays
+live readings over it and writes `data/live/latest.json`, which isn't committed.
 
 ## Top level
 
@@ -44,7 +45,9 @@ file, [`data/latest.json`](../data/latest.json), is written by
 }
 ```
 
-`name` is required. The rest are optional. The footer credits every source
+`name` is required. The rest are optional. `expected_lag_minutes` is for sources
+that always publish late: a reading older than `stale_after_minutes` but within it
+says how old it is instead of being marked stale. The footer credits every source
 that at least one region uses, with its `attribution` text and links.
 
 ## Region
@@ -62,6 +65,7 @@ that at least one region uses, with its `attribution` text and links.
 | `zones` | object | no | Zone codes per data provider, e.g. `{"electricitymaps": "US-MIDA-PJM", "ember": "USA"}`. |
 | `confidence` | `"high"` \| `"low"` | no | Confidence in the location and zone mapping. `low` is flagged on the page. |
 | `note` | string \| null | no | Why confidence is low, or anything else worth knowing. Shown in the details. |
+| `annual` | object \| null | no | `value`, `source` and `period` of the annual average, shown next to a live value. |
 | `intensity` | object \| null | yes | The reading, or `null` when no data is available. |
 
 Entries that are missing a required field, or have coordinates out of range,
@@ -81,7 +85,10 @@ renders.
 | `is_estimate` | boolean | no | `true` if the source labels the value as estimated. Annual factors count as estimates. |
 | `estimation_method` | string \| null | no | The source's description of how it was estimated. |
 | `fallback` | boolean | no | `true` if this region uses a lower-priority provider than the rest of the snapshot. |
-| `fallback_reason` | string \| null | no | Why, e.g. "Electricity Maps request failed". |
+| `fallback_reason` | string \| null | no | Why, e.g. "No free public live source covers this grid." |
+| `mix` | object | no | Percent of generation by fuel, e.g. `{"hydro": 86.3, "gas": 6.8}`. Keys: `coal`, `gas`, `oil`, `biomass`, `solar`, `wind`, `hydro`, `nuclear`, `geothermal`, `other`. |
+| `usual` | number \| null | no | Average intensity over the 7 days before `datetime`. |
+| `compared_with_usual` | `"cleaner"` \| `"similar"` \| `"dirtier"` \| null | no | Whether `value` is more than 15% from `usual`. Shown as a badge if the reading is at most 6 hours old. |
 
 ## How the page treats each case
 
@@ -89,7 +96,8 @@ renders.
 |---|---|---|
 | `intensity.signal_type` equals the snapshot's | filled circle in its color class | ranked |
 | `static_annual` fallback in a live snapshot | hollow ring in its color class | ranked, with an "annual average" badge |
-| Live reading more than `stale_after_minutes` older than `generated_at` | filled, color as normal | ranked, with a "stale" badge |
+| Live reading older than `stale_after_minutes`, within its source's `expected_lag_minutes` | filled, color as normal | ranked, with a "Data from … ago" badge |
+| Live reading older than both | filled, color as normal | ranked, with a "Stale" badge |
 | `intensity` is `null` | small gray circle | listed after the ranked regions, without a rank |
 | Any other signal type (for example `marginal` in an `average` snapshot) | small gray circle | listed after the ranked regions, as "not comparable" |
 

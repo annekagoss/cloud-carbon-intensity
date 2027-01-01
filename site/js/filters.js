@@ -1,10 +1,10 @@
 // Filter and selection state, kept in the URL hash so views can be shared:
-//   #provider=aws,gcp&continent=Europe&region=aws:eu-north-1
+//   #provider=aws,gcp&continent=Europe&live=1&region=aws:eu-north-1
 // Parameters at their default (all providers, all continents, nothing
 // selected) are left out.
 
 export function defaultState(allProviders) {
-  return { providers: [...allProviders], continent: "", region: "" };
+  return { providers: [...allProviders], continent: "", liveOnly: false, region: "" };
 }
 
 export function parseHash(hash, { providers: allProviders, continents, regionIds }) {
@@ -16,6 +16,7 @@ export function parseHash(hash, { providers: allProviders, continents, regionIds
   }
   const continent = params.get("continent");
   if (continent && continents.includes(continent)) state.continent = continent;
+  if (params.get("live") === "1") state.liveOnly = true;
   const region = params.get("region");
   if (region && regionIds.has(region)) state.region = region;
   return state;
@@ -26,11 +27,12 @@ export function toHash(state, allProviders) {
   const all = state.providers.length === allProviders.length && allProviders.every((p) => state.providers.includes(p));
   if (!all) params.set("provider", allProviders.filter((p) => state.providers.includes(p)).join(","));
   if (state.continent) params.set("continent", state.continent);
+  if (state.liveOnly) params.set("live", "1");
   if (state.region) params.set("region", state.region);
   const s = params.toString().replace(/%2C/gi, ",").replace(/%3A/gi, ":");
   return s ? `#${s}` : "";
 }
 
 export function isDefaultFilter(state, allProviders) {
-  return state.continent === "" && state.providers.length === allProviders.length;
+  return state.continent === "" && !state.liveOnly && state.providers.length === allProviders.length;
 }

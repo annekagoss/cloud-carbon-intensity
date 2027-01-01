@@ -11,6 +11,10 @@ export function formatValue(value) {
   return numberFormat.format(Math.round(value));
 }
 
+export function formatShare(percent) {
+  return percent < 1 ? "<1%" : `${Math.round(percent)}%`;
+}
+
 /** "gCO2eq/kWh" → "gCO₂eq/kWh" for display. */
 export function formatUnit(unit) {
   return unit.replace(/CO2/g, "CO₂");

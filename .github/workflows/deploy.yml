@@ -1,15 +1,11 @@
 name: Deploy to GitHub Pages
 
-# Manual only: a run makes the page public. See docs/DEPLOY.md for the
-# one-time Pages setting and where data/latest.json comes from.
+# A run makes the page public. See docs/DEPLOY.md for the one-time settings.
+# Hourly runs do nothing until the repository variable HOURLY_REFRESH is "true".
 on:
   workflow_dispatch:
-  # Proposed automatic deployment, off for now: publish whenever new data or
-  # page changes reach main. A cron schedule would only republish the same
-  # committed data/latest.json.
-  # push:
-  #   branches: [main]
-  #   paths: ["data/latest.json", "site/**"]
+  schedule:
+    - cron: "23 * * * *"
 
 permissions:
   contents: read
@@ -20,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.HOURLY_REFRESH == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -36,9 +32,30 @@ jobs:
       # Fails early if Pages isn't enabled for the repository.
       - uses: actions/configure-pages@v6
 
-      # Fails if data/latest.json is missing, unusable or sample data.
-      - name: Assemble site/ and data/latest.json
-        run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Last readings and recent hours from earlier runs (data/live/state.json).
+      - uses: actions/cache@v4
+        with:
+          path: data/live
+          key: live-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: live-
+
+      - name: Fetch live grid data
+        timeout-minutes: 7
+        run: |
+          rm -f data/live/latest.json
+          python scripts/build_live.py ||
+            echo "::warning::No live data. Publishing annual averages instead."
+
+      # Fails if the data file is unusable by the page or sample data.
+      - name: Assemble site/ and the data
+        run: |
+          data=data/live/latest.json
+          [ -f "$data" ] || data=data/latest.json
+          npm run build -- --data "$data"
 
       - uses: actions/upload-pages-artifact@v5
         with:
