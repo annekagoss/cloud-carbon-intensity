@@ -142,7 +142,21 @@ def test_eia_also_reads_the_previous_file_early_in_a_half_year():
     assert files(2026, 9, 1) == [(2026, "Jul_Dec")]
 
 
-def test_aemo_adds_rooftop_solar_and_skips_batteries():
+def test_eia_uses_the_old_file_while_the_new_half_years_is_a_web_page(monkeypatch):
+    csv_file = eia_csv(("PJM", "12/31/2026 1:00:00 AM", "1,000", "5", "", ""))
+
+    def get(url, timeout):
+        page = "\n<!doctype html><html></html>"
+        return (csv_file if "2026_Jul_Dec" in url else page).encode()
+
+    monkeypatch.setattr(eia, "get", get)
+    out = eia.fetch(datetime(2027, 1, 1, 5, tzinfo=UTC))
+    assert out["US-MIDA-PJM"][0].mix == {"coal": 1000, "gas": 5}
+    with pytest.raises(SourceError, match="no 2027 Jul_Dec file"):
+        eia.fetch(datetime(2027, 9, 1, tzinfo=UTC))
+
+
+def test_aemo_adds_rooftop_solar_and_skips_batteries_and_pumps():
     units = aemo.parse_units(
         "D,CO2EII,PUBLISHING,1,Coal Co,C1,C1,NSW1,0.9,Black coal,X\n"
         "D,CO2EII,PUBLISHING,1,Batt,B1,B1,NSW1,0,Battery Storage,X\n"
@@ -150,7 +164,13 @@ def test_aemo_adds_rooftop_solar_and_skips_batteries():
     )
     scada = "".join(
         f'D,DISPATCH,UNIT_SCADA,1,"2026/07/10 21:45:00",{u},{mw},x\n'
-        for u, mw in (("C1", 70), ("B1", 500), ("W1", 40), ("ODD", 1))
+        for u, mw in (
+            ("C1", 70),
+            ("B1", 500),
+            ("SNOWYP", 585),
+            ("W1", 40),
+            ("ODD", 1),
+        )
     )
     roof = (
         'D,ROOFTOP,ACTUAL,2,"2026/07/10 22:00:00",NSW1,30,1,M,x\n'

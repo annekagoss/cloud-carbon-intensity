@@ -112,6 +112,9 @@ def fetch(now: datetime) -> dict[str, list[Reading]]:
         except SourceError as err:  # a new half-year's file may not exist yet
             problem = err
             continue
+        if raw.lstrip().startswith(b"<"):  # EIA answers with a web page instead
+            problem = SourceError(f"EIA: no {year} {half} file")
+            continue
         for zone, rows in parse(raw.decode("utf-8-sig"), now - KEEP).items():
             out.setdefault(zone, []).extend(rows)
     if not out:

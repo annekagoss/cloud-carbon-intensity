@@ -48,6 +48,9 @@ FUELS = {
     "hydro": "hydro",
     "battery storage": None,
 }
+# Pumps at Wivenhoe, Tumut 3 and Shoalhaven. AEMO reports the power they use as
+# a positive number, like a generator's output.
+PUMPS = {"PUMP1", "PUMP2", "SNOWYP", "SHPUMP"}
 # Units AEMO lists no fuel for are ignored, but not if they matter.
 MAX_UNKNOWN_SHARE = 0.05
 
@@ -67,7 +70,7 @@ def parse_units(text: str) -> dict[str, tuple[str, str]]:
 
 def parse(units: dict, scada: str, rooftop: str) -> dict[str, list[Reading]]:
     solar = {r[5]: float(r[6]) for r in rows(rooftop) if r[6]}
-    output = rows(scada)
+    output = [r for r in rows(scada) if r[5] not in PUMPS]
     if not output:
         raise SourceError("AEMO: empty output file")
     unknown = sum(
